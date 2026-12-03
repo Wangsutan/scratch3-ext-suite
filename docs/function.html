@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Functions, Classes and Objects, Modules — Scratch extras</title>
+<style>.site-nav{display:flex;gap:4px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e4e8;position:sticky;top:0;z-index:5}
+.site-nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:#3b3f48;font-size:14px}
+.site-nav a:hover{background:#eef0f4}
+.site-nav a[aria-current=page]{background:#22242a;color:#fff}
+body{margin:0;background:#f6f7f9;color:#22242a;font:16px/1.65 system-ui,'Segoe UI',Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:26px 22px 90px}
+h1{font-size:1.75em;line-height:1.25;margin:.2em 0 .6em;border-bottom:1px solid #e3e4e8;padding-bottom:.35em}
+h2{font-size:1.3em;margin:1.6em 0 .5em}
+h3{font-size:1.1em;margin:1.3em 0 .4em;color:#3b3f48}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0 1em;padding-left:1.4em}
+table{border-collapse:collapse;margin:.8em 0;width:100%}
+th,td{border:1px solid #dfe1e6;padding:7px 11px;text-align:left;vertical-align:top}
+th{background:#eef0f4}
+blockquote{margin:.9em 0;padding:8px 14px;border-left:3px solid #b8bdc7;background:#fff;color:#4a4f5a;border-radius:0 6px 6px 0}
+code{background:#eef0f4;border-radius:4px;padding:0 .35em;font-size:.92em}
+a{color:#0b57d0}
+.blockcard{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start;margin:10px 0;padding:10px 14px;border:1px solid #e3e4e8;border-radius:10px;background:#fff}
+.blockcard figure{margin:0;flex:0 0 auto}
+.blockcard p{margin:0;flex:1 1 260px;padding-top:6px;font-size:.95em;color:#33363d}
+.scene{margin:0;min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.scene .scratch-renderer{width:max-content}
+.scene svg{display:block;max-width:none;height:auto}
+.scene::-webkit-scrollbar{height:8px}
+.scene::-webkit-scrollbar-thumb{background:#c9cdd4;border-radius:4px}
+.blockcard figure.scene{flex:0 1 auto;min-width:0}
+@media (max-width:700px){.blockcard{flex-direction:column;align-items:stretch}.blockcard p{flex-basis:auto;width:100%;padding-top:0}}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid #e3e4e8;font-size:.85em;color:#6b707b}
+@media print{.site-nav{display:none}body{background:#fff}main{max-width:none}.blockcard{break-inside:avoid}}
+</style>
+<style>.scratch-renderer.classic-theme .blocklyText, .scratch-renderer.classic-theme .blocklyFlyoutLabelText { font: bold 12pt "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; }
+.scratch-renderer.classic-theme .blocklyTextInputBubble textarea { font-weight: normal; }
+.scratch-renderer.classic-theme .blocklyText { fill: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyNonEditableField > rect:not(.blocklyDropdownRect), .scratch-renderer.classic-theme .blocklyEditableField > rect:not(.blocklyDropdownRect) { fill: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyNonEditableField > text, .scratch-renderer.classic-theme .blocklyEditableField > text, .scratch-renderer.classic-theme .blocklyNonEditableField > g > text, .scratch-renderer.classic-theme .blocklyEditableField > g > text { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyFlyoutLabelText { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyText.blocklyBubbleText { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.classic-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath { stroke: rgb(255, 255, 255); stroke-width: 2; }
+.scratch-renderer.classic-theme .blocklyHtmlInput { font-family: "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; font-weight: bold; color: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyDropdownText { fill: rgb(255, 255, 255) !important; }
+.scratch-renderer.classic-theme.blocklyWidgetDiv .blocklyMenuItem, .scratch-renderer.classic-theme.blocklyDropDownDiv .blocklyMenuItem { font-family: "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; }
+.scratch-renderer.classic-theme.blocklyDropDownDiv .blocklyMenuItemContent { color: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyHighlightedConnectionPath { stroke: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyDisabledPattern > .blocklyOutlinePath { fill: var(--blocklyDisabledPattern); }
+.scratch-renderer.classic-theme .blocklyInsertionMarker > .blocklyPath { fill-opacity: 0.2; stroke: none; }
+.scratch-renderer.classic-theme .blocklySelected > .blocklyPath.blocklyPathSelected { fill: none; filter: var(--blocklySelectedGlowFilter); }
+.scratch-renderer.classic-theme .blocklyReplaceable > .blocklyPath { filter: var(--blocklyReplacementGlowFilter); }
+.blocklySvg { background-color: rgb(255, 255, 255); outline: none; overflow: hidden; position: absolute; display: block; }
+.blocklyWidgetDiv { display: none; position: absolute; z-index: 99999; }
+.injectionDiv { height: 100%; position: relative; overflow: hidden; touch-action: none; user-select: none; }
+.blocklyBlockCanvas.blocklyCanvasTransitioning, .blocklyBubbleCanvas.blocklyCanvasTransitioning { transition: transform 0.5s; }
+.blocklyEmboss { filter: var(--blocklyEmbossFilter); }
+.blocklyTooltipDiv { background-color: rgb(255, 255, 199); border: 1px solid rgb(221, 221, 204); box-shadow: rgba(0, 0, 0, 0.15) 4px 4px 20px 1px; color: rgb(0, 0, 0); display: none; font: 9pt sans-serif; opacity: 0.9; padding: 2px; position: absolute; z-index: 100000; }
+.blocklyDropDownDiv { position: absolute; left: 0px; top: 0px; z-index: 1000; display: none; border: 1px solid rgb(218, 220, 224); background-color: rgb(255, 255, 255); border-radius: 2px; padding: 4px; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 3px 1px; }
+.blocklyDropDownDiv:focus { box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 6px 1px; }
+.blocklyDropDownContent { max-height: 300px; }
+.blocklyDropDownArrow { position: absolute; left: 0px; top: 0px; width: 16px; height: 16px; z-index: -1; background-color: inherit; border-top-width: 1px; border-top-style: solid; border-left-width: 1px; border-left-style: solid; border-top-left-radius: 4px; border-color: inherit; }
+.blocklyHighlighted > .blocklyPath { filter: var(--blocklyEmbossFilter); }
+.blocklyHighlightedConnectionPath { fill: none; stroke: rgb(255, 204, 51); stroke-width: 4px; }
+.blocklyPathLight { fill: none; stroke-linecap: round; stroke-width: 1; }
+.blocklySelected > .blocklyPathLight { display: none; }
+.blocklyDraggable { cursor: -webkit-grab; }
+.blocklyDragging { cursor: -webkit-grabbing; pointer-events: auto; }
+.blocklyDraggable:active { cursor: -webkit-grabbing; }
+.blocklyDragging.blocklyDraggingDelete, .blocklyDragging.blocklyDraggingDelete .blocklyField { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyDragging > .blocklyPath, .blocklyDragging > .blocklyPathLight { fill-opacity: 0.8; stroke-opacity: 0.8; }
+.blocklyDragging > .blocklyPathDark { display: none; }
+.blocklyDisabledPattern > .blocklyPath { fill: var(--blocklyDisabledPattern); fill-opacity: 0.5; stroke-opacity: 0.5; }
+.blocklyDisabled > .blocklyPathLight, .blocklyDisabled > .blocklyPathDark { display: none; }
+.blocklyInsertionMarker > .blocklyPath, .blocklyInsertionMarker > .blocklyPathLight, .blocklyInsertionMarker > .blocklyPathDark { fill-opacity: 0.2; stroke: none; }
+.blocklyNonEditableField > text { pointer-events: none; }
+.blocklyFlyout { position: absolute; z-index: 20; }
+.blocklyText text { cursor: default; }
+.blocklySvg text { user-select: none; cursor: inherit; }
+.blocklyIconGroup { cursor: default; }
+.blocklyIconGroup:not(:hover):not(:focus), .blocklyIconGroupReadonly { opacity: 0.6; }
+.blocklyIconShape { fill: rgb(0, 0, 255); stroke: rgb(255, 255, 255); stroke-width: 1px; }
+.blocklyIconSymbol { fill: rgb(255, 255, 255); }
+.blocklyMinimalBody { margin: 0px; padding: 0px; height: 100%; }
+.blocklyHtmlInput { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 4px; height: 100%; margin: 0px; outline: none; padding: 0px; width: 100%; text-align: center; display: block; box-sizing: border-box; }
+input.blocklyHtmlInput[type="number"]::-webkit-inner-spin-button, input.blocklyHtmlInput[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0px; }
+input[type="number"] { }
+.blocklyMainBackground { stroke-width: 1; stroke: rgb(198, 198, 198); }
+.blocklyMutatorBackground { fill: rgb(255, 255, 255); stroke: rgb(221, 221, 221); stroke-width: 1; }
+.blocklyFlyoutBackground { fill: rgb(221, 221, 221); fill-opacity: 0.8; }
+.blocklyMainWorkspaceScrollbar { z-index: 20; }
+.blocklyFlyoutScrollbar { z-index: 30; }
+.blocklyScrollbarHorizontal, .blocklyScrollbarVertical { position: absolute; outline: none; }
+.blocklyScrollbarBackground { opacity: 0; pointer-events: none; }
+.blocklyScrollbarHandle { fill: rgb(204, 204, 204); }
+.blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyScrollbarHandle:hover { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarHandle { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyFlyout .blocklyScrollbarHandle:hover { fill: rgb(170, 170, 170); }
+.blocklyInvalidInput { background: rgb(255, 170, 170); }
+.blocklyVerticalMarker { stroke-width: 3px; fill: rgba(255, 255, 255, 0.5); pointer-events: none; }
+.blocklyComputeCanvas { position: absolute; width: 0px; height: 0px; }
+.blocklyNoPointerEvents { pointer-events: none; }
+.blocklyContextMenu { border-radius: 4px; max-height: 100%; }
+.blocklyDropdownMenu { border-radius: 2px; padding: 0px !important; }
+.blocklyDropdownMenu .blocklyMenuItem { padding-left: 28px; }
+.blocklyDropdownMenu .blocklyMenuItemRtl { padding-left: 5px; padding-right: 28px; }
+.blocklyWidgetDiv .blocklyMenu { user-select: none; background: rgb(255, 255, 255); border: 1px solid transparent; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 3px 1px; font: 13px Arial, sans-serif; margin: 0px; outline: none; padding: 4px 0px; position: absolute; overflow: hidden auto; max-height: 100%; z-index: 20000; }
+.blocklyWidgetDiv .blocklyMenu:focus { box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 6px 1px; }
+.blocklyDropDownDiv .blocklyMenu { user-select: none; background: inherit; border: inherit; font: 13px "Helvetica Neue", Helvetica, sans-serif; outline: none; overflow: hidden auto; max-height: 100%; z-index: 20000; }
+.blocklyMenuItem { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(0, 0, 0); cursor: pointer; list-style: none; margin: 0px; min-width: 7em; padding: 6px 15px; white-space: nowrap; }
+.blocklyMenuItemDisabled { color: rgb(204, 204, 204); cursor: inherit; }
+.blocklyMenuItemHighlight { background-color: rgba(0, 0, 0, 0.1); }
+.blocklyMenuItemSelected .blocklyMenuItemCheckbox { background: url("https://blockly-demo.appspot.com/static/media/sprites.png") -48px -16px no-repeat; float: left; margin-left: -24px; width: 16px; height: 16px; position: static; display: block; }
+.blocklyMenuItemRtl .blocklyMenuItemCheckbox { float: right; margin-right: -24px; }
+.blocklyMenuSeparator { background-color: rgb(204, 204, 204); height: 1px; border: 0px; margin-left: 4px; margin-right: 4px; }
+.blocklyBlockDragSurface, .blocklyAnimationLayer { position: absolute; inset: 0px; z-index: 80; pointer-events: none; overflow: visible !important; }
+.blocklyField { cursor: default; }
+.blocklyInputField { cursor: text; }
+.blocklyDragging .blocklyField, .blocklyDragging .blocklyIconGroup { cursor: grabbing; }
+.blocklyActiveFocus:is(.blocklyFlyout, .blocklyWorkspace, .blocklyField, .blocklyPath, .blocklyHighlightedConnectionPath, .blocklyComment, .blocklyBubble, .blocklyIconGroup, .blocklyTextarea) { outline: none; }
+.blocklyZoom > image, .blocklyZoom > svg > image { opacity: 0.4; }
+.blocklyZoom > image:hover, .blocklyZoom > svg > image:hover { opacity: 0.6; }
+.blocklyZoom > image:active, .blocklyZoom > svg > image:active { opacity: 0.8; }
+.blocklyToast { font-size: 1.2rem; position: absolute; bottom: -10rem; right: 2rem; padding: 1rem; color: black; background-color: white; border: 2px solid black; border-radius: 0.4rem; z-index: 999; display: flex; align-items: center; gap: 0.8rem; line-height: 1.5; transition: bottom 0.3s ease-out; }
+.blocklyToast .blocklyToastMessage { }
+.blocklyToast .blocklyToastCloseButton { margin: 0px; padding: 0.2rem; background-color: transparent; color: black; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; cursor: pointer; }
+.injectionDiv { --commentFillColour: #FFFCC7; --commentBorderColour: #F2E49B; }
+.blocklyComment .blocklyTextarea { background-color: var(--commentFillColour); border: 1px solid var(--commentBorderColour); box-sizing: border-box; display: block; outline: 0px; padding: 5px; resize: none; width: 100%; height: 100%; }
+.blocklyReadonly.blocklyComment .blocklyTextarea { cursor: inherit; }
+.blocklyDeleteIcon { width: 20px; height: 20px; display: none; cursor: pointer; }
+.blocklyFoldoutIcon { width: 20px; height: 20px; transform-origin: 12px 12px; cursor: pointer; }
+.blocklyResizeHandle { width: 12px; height: 12px; cursor: se-resize; }
+.blocklyReadonly.blocklyComment .blocklyResizeHandle { cursor: inherit; }
+.blocklyCommentTopbarBackground { fill: var(--commentBorderColour); height: 24px; }
+.blocklyComment .blocklyCommentPreview.blocklyText { fill: rgb(0, 0, 0); dominant-baseline: middle; visibility: hidden; }
+.blocklyCollapsed.blocklyComment .blocklyCommentPreview { visibility: visible; }
+.blocklyCollapsed.blocklyComment .blocklyCommentForeignObject, .blocklyCollapsed.blocklyComment .blocklyResizeHandle { display: none; }
+.blocklyCollapsed.blocklyComment .blocklyFoldoutIcon { transform: rotate(-90deg); }
+.blocklyRTL .blocklyCommentTopbar { transform: scale(-1, 1); }
+.blocklyRTL .blocklyCommentForeignObject { direction: rtl; }
+.blocklyRTL .blocklyCommentPreview { transform: scale(-1, 1); direction: rtl; }
+.blocklyRTL .blocklyResizeHandle { transform: scale(-1, 1); cursor: sw-resize; }
+.blocklyCommentHighlight { fill: none; }
+.blocklyCommentText.blocklyActiveFocus { border-color: rgb(255, 204, 51); border-width: 2px; }
+.blocklySelected .blocklyCommentHighlight { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyCollapsed.blocklySelected .blocklyCommentHighlight { stroke: none; }
+.blocklyCollapsed.blocklySelected .blocklyCommentTopbarBackground { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyTextInputBubble .blocklyTextarea { background-color: var(--commentFillColour); border: 0px; box-sizing: border-box; display: block; outline: 0px; padding: 5px; resize: none; width: 100%; height: 100%; }
+.blocklyFlyoutButton { fill: rgb(136, 136, 136); cursor: default; }
+.blocklyFlyoutButtonShadow { fill: rgb(102, 102, 102); }
+@media (hover: hover) {
+  .blocklyFlyoutButton:hover { fill: rgb(170, 170, 170); }
+}
+.blocklyFlyoutButton:active { fill: rgb(170, 170, 170); }
+.blocklyFlyoutLabel { cursor: default; }
+.blocklyFlyoutLabelBackground { opacity: 0; }
+.blocklyToolboxCategory:not(.blocklyToolboxSelected):hover { background-color: rgba(255, 255, 255, 0.2); }
+.blocklyToolbox[layout="h"] .blocklyToolboxCategoryContainer { margin: 1px 5px 1px 0px; }
+.blocklyToolbox[dir="RTL"][layout="h"] .blocklyToolboxCategoryContainer { margin: 1px 0px 1px 5px; }
+.blocklyToolboxCategory { height: 22px; line-height: 22px; margin-bottom: 3px; padding-right: 8px; white-space: nowrap; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategory { margin-left: 8px; padding-right: 0px; }
+.blocklyToolboxCategoryIcon { background-image: url("https://blockly-demo.appspot.com/static/media/sprites.png"); height: 16px; vertical-align: middle; visibility: hidden; width: 16px; }
+.blocklyToolboxCategoryIconClosed { background-position: -32px -1px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategoryIconClosed { background-position: 0px -1px; }
+.blocklyToolboxSelected > .blocklyToolboxCategoryIconClosed { background-position: -32px -17px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxSelected > .blocklyToolboxCategoryIconClosed { background-position: 0px -17px; }
+.blocklyToolboxCategoryIconOpen { background-position: -16px -1px; }
+.blocklyToolboxSelected > .blocklyToolboxCategoryIconOpen { background-position: -16px -17px; }
+.blocklyToolboxCategoryLabel { cursor: default; font: 16px sans-serif; padding: 0px 3px; vertical-align: middle; }
+.blocklyToolboxDelete .blocklyToolboxCategoryLabel { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: rgb(255, 255, 255); }
+.blocklyTreeSeparator { border-bottom: 1px solid rgb(229, 229, 229); height: 0px; margin: 5px 0px; }
+.blocklyToolbox[layout="h"] .blocklyTreeSeparator { border-right: 1px solid rgb(229, 229, 229); border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; height: auto; margin: 0px 5px; padding: 5px 0px; width: 0px; }
+.blocklyToolboxDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxGrab { cursor: -webkit-grabbing; }
+.blocklyToolbox { box-sizing: border-box; user-select: none; background-color: rgb(221, 221, 221); overflow: visible auto; padding: 4px 0px; position: absolute; z-index: 70; -webkit-tap-highlight-color: transparent; }
+.blocklyToolboxCategoryGroup { display: flex; flex-flow: column wrap; }
+.blocklyToolboxCategoryGroup:focus { outline: none; }
+:root { --colour-text: #FFFFFF; --colour-workspace: #F9F9F9; --colour-toolboxHover: #4C97FF; --colour-toolboxSelected: #e9eef2; --colour-toolboxText: #575E75; --colour-toolbox: #FFFFFF; --colour-flyout: #F9F9F9; --colour-scrollbar: #CECDCE; --colour-scrollbarHover: #CECDCE; --colour-textField: #FFFFFF; --colour-textFieldText: #575E75; --colour-insertionMarker: #000000; --colour-stackGlow: #FFF200; --colour-replacementGlow: #FFFFFF; --colour-colourPickerStroke: #FFFFFF; --colour-fieldShadow: rgba(0,0,0,0.1); --colour-dropDownShadow: rgba(0, 0, 0, .3); --colour-numPadBackground: #547AB2; --colour-numPadBorder: #435F91; --colour-numPadActiveBackground: #435F91; --colour-numPadText: white; --colour-valueReportBackground: #FFFFFF; --colour-valueReportBorder: #AAAAAA; --colour-contextualMenuHover: rgba(77, 151, 255, .25); --colour-menuHover: rgba(0, 0, 0, .2); }
+.blocklySvg { background-color: var(--colour-workspace); outline: none; overflow: hidden; position: absolute; display: block; }
+.blocklyRelativeWrapper { position: relative; width: 100%; height: 100%; }
+.blocklyWidgetDiv { display: none; position: absolute; z-index: 99999; }
+.injectionDiv { height: 100%; position: relative; overflow: hidden; touch-action: none; }
+.injectionDiv.boundless { overflow: visible; }
+.blocklyNonSelectable { user-select: none; }
+.blocklyBlockCanvas.blocklyCanvasTransitioning, .blocklyBubbleCanvas.blocklyCanvasTransitioning { transition: none; }
+.blocklyWidgetDiv.fieldTextInput { overflow: hidden; border: 1px solid; box-sizing: border-box; transform-origin: 0px 0px; }
+.blocklyWidgetDiv.fieldTextInput.removableTextInput { overflow: visible; }
+.blocklyTextDropDownArrow { position: absolute; }
+.blocklyTextRemoveIcon { position: absolute; width: 24px; height: 24px; top: -40px; left: 50%; margin-left: -12px; cursor: pointer; }
+.blocklyWsDragSurface { display: none; position: absolute; top: 0px; left: 0px; }
+.blocklyWsDragSurface.blocklyOverflowVisible { overflow: visible; }
+.blocklyTooltipDiv { background-color: rgb(255, 255, 199); border: 1px solid rgb(221, 221, 204); box-shadow: rgba(0, 0, 0, 0.15) 4px 4px 20px 1px; color: rgb(0, 0, 0); display: none; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 9pt; opacity: 0.9; padding: 2px; position: absolute; z-index: 100000; }
+.blocklyDropDownDiv { position: fixed; left: 0px; top: 0px; z-index: 1000; display: none; border: 1px solid; border-radius: 4px; box-shadow: 0px 0px 8px 1px var(--colour-dropDownShadow); padding: 4px; user-select: none; min-height: 15px; }
+.blocklyDropDownContent { max-height: 300px; }
+.blocklyDropDownArrow { position: absolute; left: 0px; top: 0px; width: 16px; height: 16px; z-index: -1; background-color: inherit; border-color: inherit; }
+.blocklyDropDownButton { display: inline-block; float: left; padding: 0px; margin: 4px; border-radius: 4px; outline: none; border: 1px solid; transition: box-shadow 0.1s; cursor: pointer; }
+.blocklyDropDownButtonHover { box-shadow: 0px 0px 0px 4px var(--colour-fieldShadow); }
+.blocklyDropDownButton:active { box-shadow: 0px 0px 0px 6px var(--colour-fieldShadow); }
+.blocklyDropDownButton > img { width: 80%; height: 80%; margin-top: 5%; }
+.blocklyDropDownPlaceholder { display: inline-block; float: left; padding: 0px; margin: 4px; }
+.blocklyNumPadButton { display: inline-block; float: left; padding: 0px; width: 48px; height: 48px; margin: 4px; border-radius: 4px; background: var(--colour-numPadBackground); color: var(--colour-numPadText); outline: none; border: 1px solid var(--colour-numPadBorder); cursor: pointer; font-weight: 600; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.blocklyNumPadButton > img { margin-top: 10%; width: 80%; height: 80%; }
+.blocklyNumPadButton:active { background: var(--colour-numPadActiveBackground); -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.arrowTop { border-top-width: 1px; border-top-style: solid; border-left-width: 1px; border-left-style: solid; border-top-left-radius: 4px; border-color: inherit; }
+.arrowBottom { border-bottom-width: 1px; border-bottom-style: solid; border-right-width: 1px; border-right-style: solid; border-bottom-right-radius: 4px; border-color: inherit; }
+.valueReportBox { min-width: 50px; max-width: 300px; max-height: 200px; overflow: auto; overflow-wrap: break-word; text-align: center; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.8em; color: var(--colour-textFieldText); }
+.blocklyResizeSE { cursor: se-resize; fill: rgb(170, 170, 170); }
+.blocklyResizeSW { cursor: sw-resize; fill: rgb(170, 170, 170); }
+.blocklyResizeLine { stroke: rgb(136, 136, 136); stroke-width: 1; }
+.blocklyHighlightedConnectionPath { fill: none; stroke: rgb(255, 204, 51); stroke-width: 4px; }
+.blocklyPath { stroke-width: 1px; }
+.blocklySelected > .blocklyPath { }
+.blocklySelected > .blocklyPathLight { display: none; }
+.blocklyDraggable { cursor: -webkit-grab; }
+.blocklyDragging { cursor: -webkit-grabbing; }
+:not(.blocklyDragging) > .blocklyDragging { filter: drop-shadow(rgba(0, 0, 0, 0.6) 0px 0px 6px); }
+.blocklyDraggable:active { cursor: -webkit-grabbing; }
+.blocklyBlockDragSurface .blocklyDraggable { cursor: -webkit-grabbing; }
+.blocklyDragging.blocklyDraggingDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyDragging.blocklyDraggingMouseThrough { pointer-events: none; }
+.blocklyToolboxDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxGrab { cursor: -webkit-grabbing; }
+.blocklyDragging > .blocklyPath, .blocklyDragging > .blocklyPathLight { fill-opacity: 1; stroke-opacity: 1; }
+.blocklyDragging > .blocklyPath { }
+.blocklyDisabled > .blocklyPath { fill-opacity: 0.5; stroke-opacity: 0.5; }
+.blocklyInsertionMarker > .blocklyPath { stroke: none; }
+.blocklyText { fill: var(--colour-text); font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; font-weight: 500; }
+.blocklyTextTruncated { font-size: 11pt; }
+.blocklyNonEditableText > text { pointer-events: none; }
+.blocklyNonEditableText > text, .blocklyEditableText > text { fill: var(--colour-textFieldText); }
+.blocklyEditableText > .blocklyEditableLabel { fill: rgb(255, 255, 255); }
+.blocklyDropdownText { }
+.blocklyBubbleText { fill: var(--colour-textFieldText); }
+.blocklyFlyout { position: absolute; z-index: 20; }
+.blocklyFlyoutButton { fill: none; pointer-events: all; }
+.blocklyFlyoutButtonBackground { stroke: rgb(198, 198, 198); }
+.blocklyFlyoutButtonShadow { fill: transparent; }
+.blocklyFlyoutButton:hover { fill: white; cursor: pointer; }
+.blocklyFlyoutLabel { cursor: default; }
+.blocklyFlyoutLabelBackground { opacity: 0; }
+.blocklyTouchTargetBackground { fill: transparent; cursor: pointer; }
+.scratch-renderer.default-theme .blocklyFlyoutLabelText, .scratch-renderer.high-contrast-theme .blocklyFlyoutLabelText { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 14pt; fill: rgb(87, 94, 117); font-weight: bold; }
+.scratch-renderer.default-theme .blocklyText, .scratch-renderer.default-theme .blocklyHtmlInput, .scratch-renderer.high-contrast-theme .blocklyText, .scratch-renderer.high-contrast-theme .blocklyHtmlInput { font-weight: 500; }
+.scratch-renderer.high-contrast-theme .blocklyText, .scratch-renderer.high-contrast-theme .blocklyEditableField .blocklyDropdownText { fill: rgb(0, 0, 0) !important; }
+.scratch-renderer.high-contrast-theme .blocklyEditableField image:last-child { filter: invert(1); }
+.scratch-renderer.default-theme .blocklyFlyoutButton .blocklyText, .scratch-renderer.high-contrast-theme .blocklyFlyoutButton .blocklyText { fill: var(--colour-textFieldText); }
+.blocklySvg text, .blocklyBlockDragSurface text, .blocklyFlyout text, .blocklyToolboxDiv text { user-select: none; cursor: inherit; }
+.blocklyHidden { display: none; }
+.blocklyFieldDropdown:not(.blocklyHidden) { display: block; }
+.blocklyIconGroup { cursor: default; }
+.blocklyIconGroup:not(:hover), .blocklyIconGroupReadonly { opacity: 0.6; }
+.blocklyIconShape { fill: rgb(0, 0, 255); stroke: rgb(255, 255, 255); stroke-width: 1px; }
+.blocklyIconSymbol { fill: rgb(255, 255, 255); }
+.blocklyMinimalBody { margin: 0px; padding: 0px; }
+.blocklyCommentForeignObject { position: relative; z-index: 0; }
+.blocklyCommentRect { fill: rgb(231, 222, 142); stroke: rgb(188, 169, 3); stroke-width: 1px; }
+.blocklyCommentTarget { fill: transparent; stroke: rgb(188, 169, 3); }
+.blocklyCommentTargetFocused { fill: none; }
+.blocklyCommentHandleTarget { fill: none; }
+.blocklyCommentHandleTargetFocused { fill: transparent; }
+.blocklyFocused > .blocklyCommentRect { fill: rgb(185, 178, 114); stroke: rgb(185, 178, 114); }
+.blocklySelected > .blocklyCommentTarget { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyCommentText::placeholder { font-style: italic; }
+.blocklyCommentTextarea { background-color: rgb(254, 244, 156); border: 0px; outline: 0px; margin: 0px; padding: 3px; resize: none; display: block; overflow: hidden; }
+.blocklyCommentDeleteIcon { cursor: pointer; fill: rgb(0, 0, 0); display: none; }
+.blocklySelected > .blocklyCommentDeleteIcon { display: block; }
+.blocklyDeleteIconShape { fill: rgb(0, 0, 0); stroke: rgb(0, 0, 0); stroke-width: 1px; }
+.blocklyDeleteIconShape.blocklyDeleteIconHighlighted { stroke: rgb(255, 204, 51); }
+.scratchCommentBody { background-color: rgb(254, 244, 156); border-radius: 4px; }
+.scratchCommentRect { fill: rgb(254, 244, 156); }
+.scratchCommentTarget { fill: transparent; }
+.scratchWorkspaceCommentBorder { stroke: rgb(188, 169, 3); stroke-width: 1px; }
+.scratchCommentTargetFocused { fill: none; }
+.scratchCommentTopBar { fill: rgb(0, 0, 0); fill-opacity: 0.1; }
+.scratchCommentText { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; font-weight: 400; }
+.scratchCommentTextarea { background-color: rgb(254, 244, 156); border: 0px; outline: 0px; padding: 0px; resize: none; overflow: hidden; }
+.scratchCommentTextarea::placeholder { color: rgba(0, 0, 0, 0.5); font-style: italic; }
+.scratchCommentResizeSE { cursor: se-resize; fill: transparent; }
+.scratchCommentResizeSW { cursor: sw-resize; fill: transparent; }
+.blocklyHtmlInput { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; height: 100%; margin: 0px; outline: none; box-sizing: border-box; width: 100%; text-align: center; color: var(--colour-textFieldText); font-weight: 500; }
+.blocklyMainBackground { stroke-width: 1; stroke: rgb(198, 198, 198); }
+.blocklyMutatorBackground { fill: rgb(255, 255, 255); stroke: rgb(221, 221, 221); stroke-width: 1; }
+.blocklyFlyoutBackground { fill: var(--colour-flyout); fill-opacity: 0.8; }
+.blocklyMainWorkspaceScrollbar { z-index: 20; }
+.blocklyFlyoutScrollbar { z-index: 30; }
+.blocklyScrollbarHorizontal, .blocklyScrollbarVertical { position: absolute; outline: none; }
+.blocklyScrollbarBackground { opacity: 0; }
+.blocklyScrollbarHandle { fill: var(--colour-scrollbar); }
+.blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyScrollbarHandle:hover { fill: var(--colour-scrollbarHover); }
+.blocklyZoom > image { opacity: 1; }
+.blocklyZoom > image:hover { opacity: 0.75; }
+.blocklyZoom > image:active { opacity: 0.6; }
+.blocklyFlyout .blocklyScrollbarHandle { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyFlyout .blocklyScrollbarHandle:hover { fill: rgb(170, 170, 170); }
+.blocklyInvalidInput { background: rgb(255, 170, 170); }
+.blocklyAngleCircle { stroke-width: 1; }
+.blocklyAngleCenterPoint { stroke: var(--colour-text); stroke-width: 1; fill: var(--colour-text); }
+.blocklyAngleDragHandle { stroke: var(--colour-text); stroke-width: 5; stroke-opacity: 0.25; fill: var(--colour-text); cursor: pointer; }
+.blocklyAngleDragArrow { pointer-events: none; }
+.blocklyAngleMarks { stroke: var(--colour-text); stroke-width: 1; stroke-opacity: 0.5; }
+.blocklyAngleGauge { fill: var(--colour-text); fill-opacity: 0.2; }
+.blocklyAngleLine { stroke: var(--colour-text); stroke-width: 1; stroke-linecap: round; pointer-events: none; }
+.blocklyContextMenu { border-radius: 4px; max-height: 100%; }
+.blocklyDropdownMenu { padding: 0px !important; }
+.blocklyDropDownNumPad { background-color: var(--colour-numPadBackground); }
+.blocklyToolbox { background-color: var(--colour-toolbox); border-right: 1px solid rgb(221, 221, 221); color: var(--colour-toolboxText); overflow: visible auto; position: absolute; font-family: "Helvetica Neue", Helvetica, sans-serif; z-index: 40; -webkit-tap-highlight-color: transparent; padding: 0px; }
+.blocklyToolbox[dir="RTL"] { border-right-width: medium; border-right-style: none; border-right-color: currentcolor; border-left: 1px solid rgb(221, 221, 221); }
+.blocklyTreeRoot { padding: 4px 0px; }
+.blocklyTreeRoot:focus { outline: none; }
+.blocklyToolbox .blocklyToolboxCategory { line-height: 22px; margin: 0px; padding: 0.375rem 0px; white-space: nowrap; cursor: pointer; }
+.blocklyHorizontalTree { float: left; margin: 1px 5px 8px 0px; }
+.blocklyHorizontalTreeRtl { float: right; margin: 1px 0px 8px 5px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategory { margin-left: 0px; }
+.blocklyToolboxCategory:hover { color: var(--colour-toolboxHover); }
+.blocklyTreeSeparator { display: none; }
+.blocklyTreeSeparatorHorizontal { border-right: 1px solid rgb(229, 229, 229); width: 0px; padding: 5px 0px; margin: 0px 5px; }
+.blocklyTreeIcon { background-image: url("https://blockly-demo.appspot.com/static/media/sprites.png"); height: 16px; vertical-align: middle; width: 16px; }
+.blocklyTreeIconClosedLtr { background-position: -32px -1px; }
+.blocklyTreeIconClosedRtl { background-position: 0px -1px; }
+.blocklyTreeIconOpen { background-position: -16px -1px; }
+.blocklyTreeSelected > .blocklyTreeIconClosedLtr { background-position: -32px -17px; }
+.blocklyTreeSelected > .blocklyTreeIconClosedRtl { background-position: 0px -17px; }
+.blocklyTreeSelected > .blocklyTreeIconOpen { background-position: -16px -17px; }
+.blocklyTreeIconNone, .blocklyTreeSelected > .blocklyTreeIconNone { background-position: -48px -1px; }
+.blocklyToolboxCategoryLabel { cursor: default; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.65rem; padding: 0px; vertical-align: middle; width: 60px; text-align: center; text-wrap: wrap; }
+.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: inherit; }
+.blocklyToolboxDelete .blocklyTreeLabel { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxSelected { background-color: var(--colour-toolboxSelected); }
+.blocklyDropDownDiv .goog-slider-horizontal { margin: 8px 8px 20px; height: 22px; width: 150px; position: relative; outline: none; border-radius: 11px; }
+.blocklyDropDownDiv .goog-slider-horizontal .goog-slider-thumb { width: 26px; height: 26px; top: -1px; position: absolute; background-color: white; border-radius: 100%; box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 4px; }
+.scratchEyedropper { background: none; outline: none; border-width: 1px medium medium; border-style: solid none none; border-color: rgb(221, 221, 221) currentcolor currentcolor; border-image: none; width: 100%; text-align: center; padding-top: 5px; cursor: pointer; }
+.scratchColourPicker { width: min-content; }
+.scratchColourPickerLabel { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.65rem; color: var(--colour-toolboxText); margin: 8px; }
+.scratchColourPickerLabelText { font-weight: bold; }
+.scratchColourPickerReadout { margin-left: 10px; }
+.scratchColourSlider { appearance: none; margin: 8px 8px 20px; height: 22px; width: 150px; position: relative; outline: none; border-radius: 11px; }
+.scratchColourSlider::-webkit-slider-thumb { appearance: none; background-color: rgb(255, 255, 255); height: 26px; width: 26px; border-radius: 100%; box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 4px; }
+.scratchMatrixButtonDiv { width: 50%; text-align: center; float: left; }
+.scratchNotePickerKeyLabel { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.75rem; fill: var(--colour-textFieldText); pointer-events: none; }
+.blocklyWidgetDiv .blocklyMenu { background: rgb(255, 255, 255); border-color: rgb(204, 204, 204) rgb(102, 102, 102) rgb(102, 102, 102) rgb(204, 204, 204); border-style: solid; border-width: 1px; cursor: default; font: 13px "Helvetica Neue", Helvetica, sans-serif; margin: 0px; outline: none; padding: 4px 0px; position: absolute; overflow: hidden auto; z-index: 20000; box-sizing: content-box; box-shadow: none; }
+.blocklyWidgetDiv .blocklyMenu:focus { box-shadow: none; }
+.blocklyDropDownDiv .blocklyMenu { cursor: default; font: 13px "Helvetica Neue", Helvetica, sans-serif; outline: none; z-index: 20000; }
+.blocklyDropDownDiv .blocklyMenu .blocklyMenuItem.blocklyMenuItemHighlight { background-color: var(--colour-menuHover); }
+.blocklyWidgetDiv .blocklyMenu .blocklyMenuItem.blocklyMenuItemHighlight { background-color: var(--colour-contextualMenuHover); }
+.blocklyWidgetDiv .blocklyMenu .blocklyMenuItemDisabled.blocklyMenuItem:hover { background: none; }
+.blocklyFlyoutCheckbox { fill: white; stroke: rgb(200, 200, 200); }
+.checked .blocklyFlyoutCheckbox { fill: var(--colour-toolboxHover); stroke: rgba(0, 0, 0, 0.2); }
+.blocklyFlyoutCheckboxPath { fill: transparent; stroke: white; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scratchCategoryMenu { width: 60px; background: var(--colour-toolbox); color: var(--colour-toolboxText); font-size: 0.7rem; user-select: none; }
+.scratchCategoryMenuHorizontal { width: 100%; height: 50px; background: var(--colour-toolbox); color: var(--colour-toolboxText); font-size: 0.7em; user-select: none; }
+.scratchCategoryMenuHorizontal .scratchCategoryMenuRow { float: left; margin: 3px; }
+.scratchCategoryMenuRow { }
+.scratchCategoryMenuItem { padding: 0.375rem 0px; cursor: pointer; text-align: center; }
+.scratchCategoryMenuHorizontal .scratchCategoryMenuItem { padding: 6px 5px; }
+.scratchCategoryMenuItem.categorySelected { background: var(--colour-toolboxSelected); }
+.scratchCategoryItemBubble { width: 1.25rem; height: 1.25rem; border: 1px solid; border-radius: 100%; margin: 0px auto 0.125rem; }
+.scratchCategoryItemIcon { width: 1.25rem; height: 1.25rem; margin: 0px auto 0.125rem; background-size: 100% auto; }
+.scratchCategoryMenuItem:hover { }
+.categoryIconBubble { margin: 0px auto 0.125rem; width: 1.25rem; height: 1.25rem; }
+.blocklyComment { --colour-commentBorder: #bcA903; }
+.blocklyCommentTopbar { height: 32px; --commentBorderColour: #e2db96; }
+.blocklyCommentTopbarBackground { height: 32px; }
+.blocklyFoldoutIcon { width: 32px; height: 32px; transform-origin: 16px 16px; }
+.blocklyComment:not(.blocklyCollapsed) .blocklyCommentHighlight, .blocklySelected .blocklyCommentHighlight, .blocklyCollapsed .blocklyCommentTopbarBackground, .blocklyCollapsed.blocklySelected .blocklyCommentTopbarBackground { stroke: var(--colour-commentBorder); stroke-width: 1px; }
+.blocklyCollapsed.blocklyComment .blocklyFoldoutIcon { transform: rotate(-180deg); }
+.scratch-renderer.default-theme .blocklyComment .blocklyTextarea, .scratch-renderer.high-contrast-theme .blocklyComment .blocklyTextarea { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; --commentFillColour: #fef49c; font-size: 12pt; font-weight: 400; padding: 12px; color: rgb(87, 94, 117); }
+.scratch-renderer.default-theme .blocklyCommentText.blocklyText, .scratch-renderer.high-contrast-theme .blocklyCommentText.blocklyText { font-weight: 400; }
+.blocklyToolboxCategory { height: auto; margin-bottom: 0px; padding: 0.375rem 0px; cursor: pointer; }
+.blocklyToolboxCategory:hover { color: rgb(76, 151, 255); }
+.blocklyDropDownDiv .blocklyMenuItem { font-weight: bold; min-height: 32px; padding: 4px 7em 4px 28px; }
+.scratch-renderer.blocklyDropDownDiv .blocklyMenuItem .blocklyMenuItemContent { color: var(--colour-text); }
+.blocklyToolboxSelected .blocklyTreeLabel { color: var(--colour-toolboxText); }
+.blocklyDeleteIcon { display: block; width: 32px; height: 32px; }
+.blocklyResizeHandle { height: 20px; width: 20px; }
+.scratch-renderer.default-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.default-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath, .scratch-renderer.high-contrast-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.high-contrast-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath { stroke: revert-layer; stroke-width: 1; }
+.blocklyInsertionMarker > g:not(:last-child) { visibility: hidden; }
+.blocklyBlockDragSurface, .blocklyAnimationLayer { width: 100%; height: 100%; }
+.blocklyBlockDragSurface * { pointer-events: none; }
+.blocklyFieldGridContainer { padding: 7px; overflow: auto; }
+.blocklyFieldGrid { display: grid; gap: 7px; grid-template-columns: repeat(var(--grid-columns), min-content); }
+.blocklyFieldGrid .blocklyFieldGridItem { border: 1px solid rgba(1, 1, 1, 0.5); border-radius: 4px; color: white; min-width: auto; background: none; white-space: nowrap; cursor: pointer; padding: 6px 15px; }
+.blocklyFieldGrid .blocklyFieldGridRow { display: contents; }
+.blocklyFieldGrid .blocklyFieldGridItem.blocklyFieldGridItemSelected { background-color: rgba(1, 1, 1, 0.25); }
+.blocklyFieldGrid .blocklyFieldGridItem:focus { box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 4px; outline: none; }
+.blocklyFieldColour .blocklyFieldGridItemSelected, .blocklyFieldGridItemSelected:hover { outline: rgb(51, 51, 51) solid 1px; position: relative; border-color: rgb(238, 238, 238) !important; }
+.blocklyColourSwatch { width: 20px; height: 20px; }
+.blocklyGridContainer { padding: 0px; }
+.blocklyFieldColour .blocklyFieldGrid { gap: 4px 0px; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyGridItem { border-radius: 0px; padding: 0px; border: 0.5px solid rgb(136, 136, 136); cursor: pointer; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyFieldGridItem { border: 0.5px solid rgb(136, 136, 136); padding: 0px; margin: 0px; border-radius: 0px; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyFieldGridItem:focus { border-color: rgb(238, 238, 238); box-shadow: rgba(0, 0, 0, 0.3) 2px 2px 7px 2px; position: relative; border-radius: 0px; outline: none; }
+.categoryBubble { margin: 0px auto 0.125rem; border-radius: 100%; border: 1px solid; width: 1.25rem; height: 1.25rem; }
+.blocklyToolboxCategory { height: initial; padding: 3px 0px; }
+.blocklyTreeRowContentContainer { display: flex; flex-direction: column; }
+.blocklyToolboxCategoryLabel { margin: auto; }
+.blocklyToolboxCategoryLabel { text-align: center; }</style>
+</head>
+<body>
+<nav class="site-nav"><a href="index.html">Overview</a><a href="function.html" aria-current="page">Functions</a><a href="dictionary.html">Dictionary</a><a href="gamepad.html">Gamepad</a><a href="ai.html">AI</a></nav>
+<main>
+<h1 id="functions-classes-and-objects-modules">Functions, Classes and
+Objects, Modules</h1>
+<p>Make your own blocks, group things together, and save building blocks
+to use again.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>Three packs in one: <strong>Functions</strong>,
+<strong>Classes</strong> and <strong>Modules</strong>. Each one gets its
+own coloured category in the block palette.</p>
+<ul>
+<li>A <strong>function</strong> is a block you build yourself. You write
+the steps once, give it a name, and then use that name anywhere. Change
+the steps once and every call changes too.</li>
+<li>A <strong>class</strong> is a recipe for a thing. You describe what
+it has and what it can do, then make as many of those things as you
+like. A game can have a dozen enemies that all share one class. The
+define block carries three field slots; need more? Drag a <strong>give
+class … field …</strong> block for each extra field. The parent can be
+typed on the define block, or given separately with a <strong>make class
+… extend …</strong> block.</li>
+<li>A <strong>module</strong> is a saved bundle of your own blocks. Save
+one from a project, and the next project can load it and use those
+blocks right away.</li>
+</ul>
+<h2 id="what-you-can-do">What you can do</h2>
+<ul>
+<li>Say <code>double(21)</code> and get <code>42</code>, without copying
+the <code>× 2</code> everywhere.</li>
+<li>Make a <code>Pet</code> class with a <code>name</code> and a
+<code>hunger</code>, then create several pets.</li>
+<li>Save a module called <code>tools</code>, and use <code>jump</code>
+and <code>dash</code> in the next game too.</li>
+<li>Write a function that returns a value (a number, some text) so other
+blocks can use it.</li>
+</ul>
+<h2 id="the-blocks">The blocks</h2>
+<h3 id="functions">Functions</h3>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="607" height="120">
+<g class="docs_function_define1 blocklyBlock" data-id=":|51%Y$aTdi_v5#1_u~(" transform="translate(4,4)"><path class="blocklyPath" id="blockly-0" stroke="#893e34" fill="#b75345" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 546.6640625 a 4 4 0 0,1 4,4  v 8  V 44 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 16 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 594.6640625 a 4 4 0 0,1 4,4  V 80  V 100 a 4 4 0 0,1 -4,4  h -546.6640625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="FD%m.gBLWRBw::-_{2]l" style="display: block;" transform="translate(214.671875, 4)"><path class="blocklyPath" id="blockly-e" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="FD%m.gBLWRBw::-_{2]l_field_blockly-f" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g class="text blocklyBlock textField" data-id="V=cU/Xr#m(5L[vcCwcL6" style="display: block;" transform="translate(310.6640625, 4)"><path class="blocklyPath" id="blockly-h" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="V=cU/Xr#m(5L[vcCwcL6_field_blockly-i" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(15.1015625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="17.796875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">a1</text></g></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-2" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">define</text></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-3" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(63.1171875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="72.4609375" class="blocklyFieldRect blocklyDropdownRect" stroke="#893e34" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">local</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(52.4609375,9.5)"></image></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-4" class="blocklyLabelField" transform="translate(143.578125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">function</text></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-6" class="blocklyLabelField" transform="translate(270.671875,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-7" class="blocklyLabelField" transform="translate(366.6640625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">:</text></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-8" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(379.9921875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#893e34" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-9" class="blocklyLabelField" transform="translate(457.765625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">returns</text></g><g id=":|51%Y$aTdi_v5#1_u~(_field_blockly-a" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(520.890625,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#893e34" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><path id=":|51%Y$aTdi_v5#1_u~(_connection_blockly-c" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id=":|51%Y$aTdi_v5#1_u~(_connection_blockly-1" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(214.671875, 24)"></path><path id=":|51%Y$aTdi_v5#1_u~(_connection_blockly-5" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(310.6640625, 24)"></path><path id=":|51%Y$aTdi_v5#1_u~(_connection_blockly-b" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(28, 48)"></path><path id=":|51%Y$aTdi_v5#1_u~(_connection_blockly-d" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 104)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Defines a function with one parameter. Put the steps inside the C
+shape. The first menu picks a scope: <code>local</code> (this sprite
+only) or <code>global</code> (every sprite).</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="767" height="120">
+<g class="docs_function_define2 blocklyBlock" data-id="|9HrUf@s1Uat-teX;g(6" transform="translate(4,4)"><path class="blocklyPath" id="blockly-k" stroke="#893e34" fill="#b75345" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 706.2109375 a 4 4 0 0,1 4,4  v 8  V 44 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 16 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 754.2109375 a 4 4 0 0,1 4,4  V 80  V 100 a 4 4 0 0,1 -4,4  h -706.2109375  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="DnjO@KKKG[n03/m5UgMh" style="display: block;" transform="translate(214.671875, 4)"><path class="blocklyPath" id="blockly-12" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="DnjO@KKKG[n03/m5UgMh_field_blockly-13" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g class="text blocklyBlock textField" data-id="XJzx;UDG,dmNh`4hx*W6" style="display: block;" transform="translate(310.6640625, 4)"><path class="blocklyPath" id="blockly-15" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="XJzx;UDG,dmNh`4hx*W6_field_blockly-16" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(15.1015625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="17.796875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">a1</text></g></g><g class="text blocklyBlock textField" data-id="a,UjN#*qp%U!;JtF4SKn" style="display: block;" transform="translate(470.2109375, 4)"><path class="blocklyPath" id="blockly-18" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="a,UjN#*qp%U!;JtF4SKn_field_blockly-19" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(15.1015625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="17.796875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">a2</text></g></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-m" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">define</text></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-n" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(63.1171875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="72.4609375" class="blocklyFieldRect blocklyDropdownRect" stroke="#893e34" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">local</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(52.4609375,9.5)"></image></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-o" class="blocklyLabelField" transform="translate(143.578125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">function</text></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-q" class="blocklyLabelField" transform="translate(270.671875,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-s" class="blocklyLabelField" transform="translate(366.6640625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">:</text></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-t" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(379.9921875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#893e34" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-u" class="blocklyLabelField" transform="translate(457.765625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">,</text></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-v" class="blocklyLabelField" transform="translate(526.2109375,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">:</text></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-w" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(539.5390625,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#893e34" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-x" class="blocklyLabelField" transform="translate(617.3125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">returns</text></g><g id="|9HrUf@s1Uat-teX;g(6_field_blockly-y" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(680.4375,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#893e34" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><path id="|9HrUf@s1Uat-teX;g(6_connection_blockly-10" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="|9HrUf@s1Uat-teX;g(6_connection_blockly-l" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(214.671875, 24)"></path><path id="|9HrUf@s1Uat-teX;g(6_connection_blockly-p" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(310.6640625, 24)"></path><path id="|9HrUf@s1Uat-teX;g(6_connection_blockly-r" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(470.2109375, 24)"></path><path id="|9HrUf@s1Uat-teX;g(6_connection_blockly-z" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(28, 48)"></path><path id="|9HrUf@s1Uat-teX;g(6_connection_blockly-11" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 104)"></path></g>
+</svg>
+</div>
+</figure>
+<p>The same, with two parameters. Blocks with up to six parameters are
+offered.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="271" height="56">
+<g class="docs_function_call1 blocklyBlock" data-id="k3EWc(Ziv6hf?bcv[;~i" transform="translate(4,4)"><path class="blocklyPath" id="blockly-1b" stroke="#893e34" fill="#b75345" d=" m 24,0  h 214.21875 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -214.21875 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="m`xP6Xso)uFC#35aQXu." style="display: block;" transform="translate(114.2265625, 4)"><path class="blocklyPath" id="blockly-1h" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="m`xP6Xso)uFC#35aQXu._field_blockly-1i" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g class="text blocklyBlock textField" data-id="TSailYS)Jw(?o@ycT$Uq" style="display: block;" transform="translate(210.21875, 4)"><path class="blocklyPath" id="blockly-1k" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="TSailYS)Jw(?o@ycT$Uq_field_blockly-1l" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g id="k3EWc(Ziv6hf?bcv[;~i_field_blockly-1d" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">call function</text></g><g id="k3EWc(Ziv6hf?bcv[;~i_field_blockly-1f" class="blocklyLabelField" transform="translate(170.2265625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><path id="k3EWc(Ziv6hf?bcv[;~i_connection_blockly-1c" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(114.2265625, 24)"></path><path id="k3EWc(Ziv6hf?bcv[;~i_connection_blockly-1e" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(210.21875, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Calls a function and hands back its answer. Drop it into a value
+slot, like a reporter.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="327" height="56">
+<g class="docs_function_call2 blocklyBlock" data-id="SglDi(=UIGoSH%OUWyuv" transform="translate(4,4)"><path class="blocklyPath" id="blockly-1n" stroke="#893e34" fill="#b75345" d=" m 24,0  h 270.21875 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -270.21875 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="#]#Rk7BmR/4V:f[Qa{X#" style="display: block;" transform="translate(114.2265625, 4)"><path class="blocklyPath" id="blockly-1u" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="#]#Rk7BmR/4V:f[Qa{X#_field_blockly-1v" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g class="text blocklyBlock textField" data-id="MQXLp:DwiXzQR5v(?WsQ" style="display: block;" transform="translate(210.21875, 4)"><path class="blocklyPath" id="blockly-1x" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="MQXLp:DwiXzQR5v(?WsQ_field_blockly-1y" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g class="text blocklyBlock textField" data-id="n$vSp!Q^xEfryAKhQv~^" style="display: block;" transform="translate(266.21875, 4)"><path class="blocklyPath" id="blockly-20" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="n$vSp!Q^xEfryAKhQv~^_field_blockly-21" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g id="SglDi(=UIGoSH%OUWyuv_field_blockly-1p" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">call function</text></g><g id="SglDi(=UIGoSH%OUWyuv_field_blockly-1r" class="blocklyLabelField" transform="translate(170.2265625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><path id="SglDi(=UIGoSH%OUWyuv_connection_blockly-1o" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(114.2265625, 24)"></path><path id="SglDi(=UIGoSH%OUWyuv_connection_blockly-1q" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(210.21875, 24)"></path><path id="SglDi(=UIGoSH%OUWyuv_connection_blockly-1s" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(266.21875, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Calls a function with two values.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="64">
+<g class="docs_function_returnValue blocklyBlock" data-id="]A]FI.;.h?J,in;/cuC?" transform="translate(4,4)"><path class="blocklyPath" id="blockly-23" stroke="#893e34" fill="#b75345" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 66.2265625 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -66.2265625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="o`[P/HtpOalQZCuhUSkN" style="display: block;" transform="translate(62.2265625, 4)"><path class="blocklyPath" id="blockly-28" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="o`[P/HtpOalQZCuhUSkN_field_blockly-29" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g id="]A]FI.;.h?J,in;/cuC?_field_blockly-25" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">return</text></g><path id="]A]FI.;.h?J,in;/cuC?_connection_blockly-26" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="]A]FI.;.h?J,in;/cuC?_connection_blockly-24" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(62.2265625, 24)"></path><path id="]A]FI.;.h?J,in;/cuC?_connection_blockly-27" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Ends the function early and sends the value back to the caller.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="56">
+<g class="docs_function_param blocklyBlock" data-id="o4(T.WR^mmF*-,ecNzSb" transform="translate(4,4)"><path class="blocklyPath" id="blockly-2b" stroke="#893e34" fill="#b75345" d=" m 24,0  h 101.375 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -101.375 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="(tM;{66#w}Rpqp:0h]jR" style="display: block;" transform="translate(97.375, 4)"><path class="blocklyPath" id="blockly-2f" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="(tM;{66#w}Rpqp:0h]jR_field_blockly-2g" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(15.1015625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="17.796875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">a1</text></g></g><g id="o4(T.WR^mmF*-,ecNzSb_field_blockly-2d" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">parameter</text></g><path id="o4(T.WR^mmF*-,ecNzSb_connection_blockly-2c" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(97.375, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Reads a parameter inside the function body. Use the parameter’s
+name.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="64">
+<g class="docs_function_setLocal blocklyBlock" data-id="E+6Ibi^6=Jpk*K;:Zbta" transform="translate(4,4)"><path class="blocklyPath" id="blockly-2i" stroke="#893e34" fill="#b75345" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 163.1328125 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -163.1328125  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="rvd!kU4$/4VZ7A+=AMn?" style="display: block;" transform="translate(80.03125, 4)"><path class="blocklyPath" id="blockly-2p" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="rvd!kU4$/4VZ7A+=AMn?_field_blockly-2q" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.77734375" y="9">i</text></g></g><g class="text blocklyBlock textField" data-id="q?1Z9um9G!,_k_){]-%`" style="display: block;" transform="translate(159.1328125, 4)"><path class="blocklyPath" id="blockly-2s" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="q?1Z9um9G!,_k_){]-%`_field_blockly-2t" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">0</text></g></g><g id="E+6Ibi^6=Jpk*K;:Zbta_field_blockly-2k" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">set local</text></g><g id="E+6Ibi^6=Jpk*K;:Zbta_field_blockly-2m" class="blocklyLabelField" transform="translate(136.03125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">to</text></g><path id="E+6Ibi^6=Jpk*K;:Zbta_connection_blockly-2n" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="E+6Ibi^6=Jpk*K;:Zbta_connection_blockly-2j" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(80.03125, 24)"></path><path id="E+6Ibi^6=Jpk*K;:Zbta_connection_blockly-2l" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(159.1328125, 24)"></path><path id="E+6Ibi^6=Jpk*K;:Zbta_connection_blockly-2o" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Stores a helper value that only this call can see. Each call gets its
+own copy.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="56">
+<g class="docs_function_local blocklyBlock" data-id="B;mBs^ecI=X6i9JZ3eTE" transform="translate(4,4)"><path class="blocklyPath" id="blockly-2v" stroke="#893e34" fill="#b75345" d=" m 24,0  h 60.4609375 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -60.4609375 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="w;{Ko_8fF*{3Bd=RzJ#^" style="display: block;" transform="translate(56.4609375, 4)"><path class="blocklyPath" id="blockly-2z" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="w;{Ko_8fF*{3Bd=RzJ#^_field_blockly-30" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.77734375" y="9">i</text></g></g><g id="B;mBs^ecI=X6i9JZ3eTE_field_blockly-2x" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">local</text></g><path id="B;mBs^ecI=X6i9JZ3eTE_connection_blockly-2w" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(56.4609375, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Reads the helper value back.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="183" height="64">
+<g class="docs_function_breakLoop blocklyBlock" data-id="Z;I+wF/IE]:4iEEc%^gO" transform="translate(4,4)"><path class="blocklyPath" id="blockly-32" stroke="#893e34" fill="#b75345" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 122.21875 a 4 4 0 0,1 4,4  v 8  V 40  V 44  V 44 a 4 4 0 0,1 -4,4  h -122.21875  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g id="Z;I+wF/IE]:4iEEc%^gO_field_blockly-33" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">break out of the loop</text></g><path id="Z;I+wF/IE]:4iEEc%^gO_connection_blockly-34" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="Z;I+wF/IE]:4iEEc%^gO_connection_blockly-35" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Leaves a loop inside the function.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="64">
+<g class="docs_function_continueLoop blocklyBlock" data-id="b~/zwXiE3UmC?892w2Xj" transform="translate(4,4)"><path class="blocklyPath" id="blockly-36" stroke="#893e34" fill="#b75345" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 78.671875 a 4 4 0 0,1 4,4  v 8  V 40  V 44  V 44 a 4 4 0 0,1 -4,4  h -78.671875  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g id="b~/zwXiE3UmC?892w2Xj_field_blockly-37" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">skip this round</text></g><path id="b~/zwXiE3UmC?892w2Xj_connection_blockly-38" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="b~/zwXiE3UmC?892w2Xj_connection_blockly-39" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Skips the rest of this round of a loop.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56">
+<g class="docs_function_listItem blocklyBlock" data-id="5.66P1VXKc%l_ABYT;@5" transform="translate(4,4)"><path class="blocklyPath" id="blockly-3a" stroke="#893e34" fill="#b75345" d=" m 24,0  h 163.5625 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -163.5625 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="Ce~e{:}d3MBlmT3F6.cr" style="display: block;" transform="translate(52.8984375, 4)"><path class="blocklyPath" id="blockly-3g" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="Ce~e{:}d3MBlmT3F6.cr_field_blockly-3h" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">1</text></g></g><g class="text blocklyBlock textField" data-id=")o@lMEG`HQAEU3A*Ddz0" style="display: block;" transform="translate(159.5625, 4)"><path class="blocklyPath" id="blockly-3j" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id=")o@lMEG`HQAEU3A*Ddz0_field_blockly-3k" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(12.44140625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="23.1171875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">list</text></g></g><g id="5.66P1VXKc%l_ABYT;@5_field_blockly-3c" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">item</text></g><g id="5.66P1VXKc%l_ABYT;@5_field_blockly-3e" class="blocklyLabelField" transform="translate(108.8984375,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">of list</text></g><path id="5.66P1VXKc%l_ABYT;@5_connection_blockly-3b" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(52.8984375, 24)"></path><path id="5.66P1VXKc%l_ABYT;@5_connection_blockly-3d" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(159.5625, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Reads one item of a list by number. The list name can be a parameter
+too.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="56">
+<g class="docs_function_listLength blocklyBlock" data-id="ci#0J[auVlp,HaxLIB@Q" transform="translate(4,4)"><path class="blocklyPath" id="blockly-3m" stroke="#893e34" fill="#b75345" d=" m 24,0  h 119.1015625 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -119.1015625 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="Tzb!}N~3IV,@@IuJ9^?v" style="display: block;" transform="translate(115.1015625, 4)"><path class="blocklyPath" id="blockly-3q" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="Tzb!}N~3IV,@@IuJ9^?v_field_blockly-3r" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(12.44140625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="23.1171875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">list</text></g></g><g id="ci#0J[auVlp,HaxLIB@Q_field_blockly-3o" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">length of list</text></g><path id="ci#0J[auVlp,HaxLIB@Q_connection_blockly-3n" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(115.1015625, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Tells you how many items a list has.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="194" height="64">
+<g class="docs_function_deleteFunction blocklyBlock" data-id="#h^q6DOIK|_~kv.L0F:k" transform="translate(4,4)"><path class="blocklyPath" id="blockly-3t" stroke="#893e34" fill="#b75345" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 133.78125 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -133.78125  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="P_C.[Dd#1[^gIICnK$|K" style="display: block;" transform="translate(129.78125, 4)"><path class="blocklyPath" id="blockly-3y" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="P_C.[Dd#1[^gIICnK$|K_field_blockly-3z" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g id="#h^q6DOIK|_~kv.L0F:k_field_blockly-3v" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">delete function</text></g><path id="#h^q6DOIK|_~kv.L0F:k_connection_blockly-3w" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="#h^q6DOIK|_~kv.L0F:k_connection_blockly-3u" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(129.78125, 24)"></path><path id="#h^q6DOIK|_~kv.L0F:k_connection_blockly-3x" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Stops a function from being used. Run its define block again to bring
+it back.</p>
+</div>
+<h3 id="classes">Classes</h3>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="64">
+<g class="docs_function_defineClassBare blocklyBlock" data-id="w4n/DTJjp-q*a/])p~}Z" transform="translate(4,4)"><path class="blocklyPath" id="blockly-41" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 111.6015625 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -111.6015625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="@F}d`XGmB#Nrd^2j;!N0" style="display: block;" transform="translate(107.6015625, 4)"><path class="blocklyPath" id="blockly-46" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="@F}d`XGmB#Nrd^2j;!N0_field_blockly-47" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="1.22265625" y="9">C</text></g></g><g id="w4n/DTJjp-q*a/])p~}Z_field_blockly-43" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">define class</text></g><path id="w4n/DTJjp-q*a/])p~}Z_connection_blockly-44" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="w4n/DTJjp-q*a/])p~}Z_connection_blockly-42" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(107.6015625, 24)"></path><path id="w4n/DTJjp-q*a/])p~}Z_connection_blockly-45" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>A clean class definition: just a name, no <code>extends</code> and no
+field slots. Pair it with <strong>give class … field …</strong> for each
+field and <strong>make class … extend …</strong> for the parent.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="635" height="64">
+<g class="docs_function_defineClass blocklyBlock" data-id="q:ezzo#%WYW-7x}]Z!|P" transform="translate(4,4)"><path class="blocklyPath" id="blockly-49" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 574.3125 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -574.3125  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="x{5_Zv.#tNFt-WZf3Zf0" style="display: block;" transform="translate(191.6171875, 4)"><path class="blocklyPath" id="blockly-4m" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="x{5_Zv.#tNFt-WZf3Zf0_field_blockly-4n" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="1.22265625" y="9">C</text></g></g><g class="text blocklyBlock textField" data-id="C9MD+),43N_XWRt2.Tm+" style="display: block;" transform="translate(316.0859375, 4)"><path class="blocklyPath" id="blockly-4p" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="C9MD+),43N_XWRt2.Tm+_field_blockly-4q" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g class="text blocklyBlock textField" data-id="^*l#:IdKX/5GJbYkz#BB" style="display: block;" transform="translate(458.3125, 4)"><path class="blocklyPath" id="blockly-4s" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="^*l#:IdKX/5GJbYkz#BB_field_blockly-4t" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g class="text blocklyBlock textField" data-id="T]#|2YUFsr3/Mw$WM[jH" style="display: block;" transform="translate(514.3125, 4)"><path class="blocklyPath" id="blockly-4v" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="T]#|2YUFsr3/Mw$WM[jH_field_blockly-4w" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g class="text blocklyBlock textField" data-id="t./QjjfiW/s$~2sf1+3`" style="display: block;" transform="translate(570.3125, 4)"><path class="blocklyPath" id="blockly-4y" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="t./QjjfiW/s$~2sf1+3`_field_blockly-4z" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g id="q:ezzo#%WYW-7x}]Z!|P_field_blockly-4b" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">define</text></g><g id="q:ezzo#%WYW-7x}]Z!|P_field_blockly-4c" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(63.1171875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="72.4609375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">local</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(52.4609375,9.5)"></image></g><g id="q:ezzo#%WYW-7x}]Z!|P_field_blockly-4d" class="blocklyLabelField" transform="translate(143.578125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">class</text></g><g id="q:ezzo#%WYW-7x}]Z!|P_field_blockly-4f" class="blocklyLabelField" transform="translate(247.6171875,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">extends</text></g><g id="q:ezzo#%WYW-7x}]Z!|P_field_blockly-4h" class="blocklyLabelField" transform="translate(372.0859375,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with fields</text></g><path id="q:ezzo#%WYW-7x}]Z!|P_connection_blockly-4k" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="q:ezzo#%WYW-7x}]Z!|P_connection_blockly-4a" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(191.6171875, 24)"></path><path id="q:ezzo#%WYW-7x}]Z!|P_connection_blockly-4e" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(316.0859375, 24)"></path><path id="q:ezzo#%WYW-7x}]Z!|P_connection_blockly-4g" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(458.3125, 24)"></path><path id="q:ezzo#%WYW-7x}]Z!|P_connection_blockly-4i" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(514.3125, 24)"></path><path id="q:ezzo#%WYW-7x}]Z!|P_connection_blockly-4j" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(570.3125, 24)"></path><path id="q:ezzo#%WYW-7x}]Z!|P_connection_blockly-4l" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Makes a class called <code>C</code>. It can inherit from another
+class, and it has three field slots for things every class member
+shares.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="281" height="64">
+<g class="docs_function_addExtend blocklyBlock" data-id="oaS3T:xzq5B#n{B.Epl|" transform="translate(4,4)"><path class="blocklyPath" id="blockly-51" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 220.9765625 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -220.9765625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="a2b*%qt0,X~XX?rh9}8^" style="display: block;" transform="translate(101.40625, 4)"><path class="blocklyPath" id="blockly-58" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="a2b*%qt0,X~XX?rh9}8^_field_blockly-59" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="1.22265625" y="9">C</text></g></g><g class="text blocklyBlock textField" data-id="XQ?Q7;`7rt1G,C$Q9hrq" style="display: block;" transform="translate(216.9765625, 4)"><path class="blocklyPath" id="blockly-5b" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="XQ?Q7;`7rt1G,C$Q9hrq_field_blockly-5c" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g id="oaS3T:xzq5B#n{B.Epl|_field_blockly-53" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">make class</text></g><g id="oaS3T:xzq5B#n{B.Epl|_field_blockly-55" class="blocklyLabelField" transform="translate(157.40625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">extend</text></g><path id="oaS3T:xzq5B#n{B.Epl|_connection_blockly-56" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="oaS3T:xzq5B#n{B.Epl|_connection_blockly-52" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(101.40625, 24)"></path><path id="oaS3T:xzq5B#n{B.Epl|_connection_blockly-54" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(216.9765625, 24)"></path><path id="oaS3T:xzq5B#n{B.Epl|_connection_blockly-57" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Gives the class a parent without typing it on the define block. One
+parent only: two different parents for the same class is refused, and
+chains (A extends B, B extends C) still work.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="254" height="64">
+<g class="docs_function_addField blocklyBlock" data-id="(9d2A0hNF;`y?:iLXI#!" transform="translate(4,4)"><path class="blocklyPath" id="blockly-5e" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 193.390625 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -193.390625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="A3Fb%R,%)/#K@7Y)Pd#U" style="display: block;" transform="translate(92.5, 4)"><path class="blocklyPath" id="blockly-5l" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="A3Fb%R,%)/#K@7Y)Pd#U_field_blockly-5m" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="1.22265625" y="9">C</text></g></g><g class="text blocklyBlock textField" data-id="L#X.t2dF1g%{VCTMLGQ_" style="display: block;" transform="translate(189.390625, 4)"><path class="blocklyPath" id="blockly-5o" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="L#X.t2dF1g%{VCTMLGQ__field_blockly-5p" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(14.2265625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="19.546875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">hp</text></g></g><g id="(9d2A0hNF;`y?:iLXI#!_field_blockly-5g" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">give class</text></g><g id="(9d2A0hNF;`y?:iLXI#!_field_blockly-5i" class="blocklyLabelField" transform="translate(148.5,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">field</text></g><path id="(9d2A0hNF;`y?:iLXI#!_connection_blockly-5j" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="(9d2A0hNF;`y?:iLXI#!_connection_blockly-5f" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(92.5, 24)"></path><path id="(9d2A0hNF;`y?:iLXI#!_connection_blockly-5h" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(189.390625, 24)"></path><path id="(9d2A0hNF;`y?:iLXI#!_connection_blockly-5k" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Adds one more field to a class. Drag as many of these as you like;
+they take effect in workspace order (top script first, then down the
+stack). Duplicate names count once.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="56">
+<g class="docs_function_newObject blocklyBlock" data-id="Bgy]^3ky}0,Gdkucyp*y" transform="translate(4,4)"><path class="blocklyPath" id="blockly-5r" stroke="#39537e" fill="#4c6fa8" d=" m 24,0  h 55.1171875 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -55.1171875 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="5Z~et=*0^;25kphF$cH?" style="display: block;" transform="translate(51.1171875, 4)"><path class="blocklyPath" id="blockly-5v" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="5Z~et=*0^;25kphF$cH?_field_blockly-5w" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="1.22265625" y="9">C</text></g></g><g id="Bgy]^3ky}0,Gdkucyp*y_field_blockly-5t" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">new</text></g><path id="Bgy]^3ky}0,Gdkucyp*y_connection_blockly-5s" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(51.1171875, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Makes one member of a class and hands back its number.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="161" height="56">
+<g class="docs_function_objectField blocklyBlock" data-id="bAxH`kknK/5Q~U|o;U9e" transform="translate(4,4)"><path class="blocklyPath" id="blockly-5y" stroke="#39537e" fill="#4c6fa8" d=" m 24,0  h 104.890625 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -104.890625 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="-BUrUT*M-(r}yNnjvZKd" style="display: block;" transform="translate(4, 4)"><path class="blocklyPath" id="blockly-63" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="-BUrUT*M-(r}yNnjvZKd_field_blockly-64" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">1</text></g></g><g class="text blocklyBlock textField" data-id="PI23oCdgb]Z)%??uTwJ?" style="display: block;" transform="translate(100.890625, 4)"><path class="blocklyPath" id="blockly-66" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="PI23oCdgb]Z)%??uTwJ?_field_blockly-67" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g id="bAxH`kknK/5Q~U|o;U9e_field_blockly-61" class="blocklyLabelField" transform="translate(60,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">field</text></g><path id="bAxH`kknK/5Q~U|o;U9e_connection_blockly-5z" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(4, 24)"></path><path id="bAxH`kknK/5Q~U|o;U9e_connection_blockly-60" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(100.890625, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Reads one field of one class member.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="64">
+<g class="docs_function_objectSet blocklyBlock" data-id="nTx~pJgoy^|:bzyI1:lD" transform="translate(4,4)"><path class="blocklyPath" id="blockly-69" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 227.9921875 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -227.9921875  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="BnT=``!E/CBjB6H,1yPg" style="display: block;" transform="translate(48, 4)"><path class="blocklyPath" id="blockly-6i" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="BnT=``!E/CBjB6H,1yPg_field_blockly-6j" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">1</text></g></g><g class="text blocklyBlock textField" data-id="M]K#++Dq$9N+eHNkqc8`" style="display: block;" transform="translate(144.890625, 4)"><path class="blocklyPath" id="blockly-6l" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="M]K#++Dq$9N+eHNkqc8`_field_blockly-6m" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g class="text blocklyBlock textField" data-id="Il;5)NVj2NWo|I0[H7mm" style="display: block;" transform="translate(223.9921875, 4)"><path class="blocklyPath" id="blockly-6o" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="Il;5)NVj2NWo|I0[H7mm_field_blockly-6p" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">0</text></g></g><g id="nTx~pJgoy^|:bzyI1:lD_field_blockly-6b" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">set</text></g><g id="nTx~pJgoy^|:bzyI1:lD_field_blockly-6d" class="blocklyLabelField" transform="translate(104,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">field</text></g><g id="nTx~pJgoy^|:bzyI1:lD_field_blockly-6f" class="blocklyLabelField" transform="translate(200.890625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">to</text></g><path id="nTx~pJgoy^|:bzyI1:lD_connection_blockly-6g" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="nTx~pJgoy^|:bzyI1:lD_connection_blockly-6a" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(48, 24)"></path><path id="nTx~pJgoy^|:bzyI1:lD_connection_blockly-6c" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(144.890625, 24)"></path><path id="nTx~pJgoy^|:bzyI1:lD_connection_blockly-6e" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(223.9921875, 24)"></path><path id="nTx~pJgoy^|:bzyI1:lD_connection_blockly-6h" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Writes one field of one class member.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="56">
+<g class="docs_function_objectClass blocklyBlock" data-id="]O[P`Iti)*fOuyZa_wQ}" transform="translate(4,4)"><path class="blocklyPath" id="blockly-6r" stroke="#39537e" fill="#4c6fa8" d=" m 24,0  h 83.5859375 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -83.5859375 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="}F]oY`9dq}@QtRpSn?HZ" style="display: block;" transform="translate(79.5859375, 4)"><path class="blocklyPath" id="blockly-6v" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="}F]oY`9dq}@QtRpSn?HZ_field_blockly-6w" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">1</text></g></g><g id="]O[P`Iti)*fOuyZa_wQ}_field_blockly-6t" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">class of</text></g><path id="]O[P`Iti)*fOuyZa_wQ}_connection_blockly-6s" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(79.5859375, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Tells you which class a member belongs to.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="56">
+<g class="docs_function_thisField blocklyBlock" data-id="S5!kg/sE.8pDy9,RtJwg" transform="translate(4,4)"><path class="blocklyPath" id="blockly-6y" stroke="#39537e" fill="#4c6fa8" d=" m 24,0  h 84.4609375 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -84.4609375 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="5^tRqsZRgE}A#e`#aJ;l" style="display: block;" transform="translate(80.4609375, 4)"><path class="blocklyPath" id="blockly-72" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="5^tRqsZRgE}A#e`#aJ;l_field_blockly-73" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g id="S5!kg/sE.8pDy9,RtJwg_field_blockly-70" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">my field</text></g><path id="S5!kg/sE.8pDy9,RtJwg_connection_blockly-6z" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(80.4609375, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Reads a field of the member the method is working on.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="64">
+<g class="docs_function_setThisField blocklyBlock" data-id="wMdn,MSk1q4`7$vUh{;n" transform="translate(4,4)"><path class="blocklyPath" id="blockly-75" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 187.1328125 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -187.1328125  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="5g{N.sn~)7k[cc]fX6+5" style="display: block;" transform="translate(104.03125, 4)"><path class="blocklyPath" id="blockly-7c" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="5g{N.sn~)7k[cc]fX6+5_field_blockly-7d" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="4.3359375" y="9">f</text></g></g><g class="text blocklyBlock textField" data-id="Ez)pJ(k*U?+v0X2;fPnt" style="display: block;" transform="translate(183.1328125, 4)"><path class="blocklyPath" id="blockly-7f" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="Ez)pJ(k*U?+v0X2;fPnt_field_blockly-7g" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">0</text></g></g><g id="wMdn,MSk1q4`7$vUh{;n_field_blockly-77" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">set my field</text></g><g id="wMdn,MSk1q4`7$vUh{;n_field_blockly-79" class="blocklyLabelField" transform="translate(160.03125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">to</text></g><path id="wMdn,MSk1q4`7$vUh{;n_connection_blockly-7a" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="wMdn,MSk1q4`7$vUh{;n_connection_blockly-76" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(104.03125, 24)"></path><path id="wMdn,MSk1q4`7$vUh{;n_connection_blockly-78" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(183.1328125, 24)"></path><path id="wMdn,MSk1q4`7$vUh{;n_connection_blockly-7b" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Writes a field of the member the method is working on.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="681" height="120">
+<g class="docs_function_methodDefine1 blocklyBlock" data-id="CcGL(,N6}F.wUDr`JFm9" transform="translate(4,4)"><path class="blocklyPath" id="blockly-7i" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 620.4453125 a 4 4 0 0,1 4,4  v 8  V 44 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 16 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 668.4453125 a 4 4 0 0,1 4,4  V 80  V 100 a 4 4 0 0,1 -4,4  h -620.4453125  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="g^cTV5=h$`.9d6_2p==." style="display: block;" transform="translate(209.3515625, 4)"><path class="blocklyPath" id="blockly-7y" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="g^cTV5=h$`.9d6_2p==._field_blockly-7z" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(16.88671875,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14.2265625" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">m</text></g></g><g class="text blocklyBlock textField" data-id="$:v6YhxG|,3,9x@]/=v|" style="display: block;" transform="translate(288.453125, 4)"><path class="blocklyPath" id="blockly-81" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="$:v6YhxG|,3,9x@]/=v|_field_blockly-82" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="1.22265625" y="9">C</text></g></g><g class="text blocklyBlock textField" data-id="tc5iJhXvc+|^Hu~k!ufi" style="display: block;" transform="translate(384.4453125, 4)"><path class="blocklyPath" id="blockly-84" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="tc5iJhXvc+|^Hu~k!ufi_field_blockly-85" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(15.1015625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="17.796875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">a1</text></g></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7k" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">define</text></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7l" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(63.1171875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="72.4609375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">local</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(52.4609375,9.5)"></image></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7m" class="blocklyLabelField" transform="translate(143.578125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">method</text></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7o" class="blocklyLabelField" transform="translate(265.3515625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">of</text></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7q" class="blocklyLabelField" transform="translate(344.453125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7r" class="blocklyLabelField" transform="translate(440.4453125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">:</text></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7s" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(453.7734375,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7t" class="blocklyLabelField" transform="translate(531.546875,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">returns</text></g><g id="CcGL(,N6}F.wUDr`JFm9_field_blockly-7u" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(594.671875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><path id="CcGL(,N6}F.wUDr`JFm9_connection_blockly-7w" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="CcGL(,N6}F.wUDr`JFm9_connection_blockly-7j" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(209.3515625, 24)"></path><path id="CcGL(,N6}F.wUDr`JFm9_connection_blockly-7n" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(288.453125, 24)"></path><path id="CcGL(,N6}F.wUDr`JFm9_connection_blockly-7p" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(384.4453125, 24)"></path><path id="CcGL(,N6}F.wUDr`JFm9_connection_blockly-7v" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(28, 48)"></path><path id="CcGL(,N6}F.wUDr`JFm9_connection_blockly-7x" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 104)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Defines a method for a class. A method is a function that belongs to
+a member.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="120">
+<g class="docs_function_methodDefine2 blocklyBlock" data-id="*X/t~$yv~Gs7~T*eroz(" transform="translate(4,4)"><path class="blocklyPath" id="blockly-87" stroke="#39537e" fill="#4c6fa8" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 779.9921875 a 4 4 0 0,1 4,4  v 8  V 44 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 16 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 827.9921875 a 4 4 0 0,1 4,4  V 80  V 100 a 4 4 0 0,1 -4,4  h -779.9921875  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="Mo1+K^lSGfkWbe}*-Iv/" style="display: block;" transform="translate(209.3515625, 4)"><path class="blocklyPath" id="blockly-8r" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="Mo1+K^lSGfkWbe}*-Iv/_field_blockly-8s" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(16.88671875,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14.2265625" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">m</text></g></g><g class="text blocklyBlock textField" data-id="J6hHKzu6)Fv])!c6Q*2z" style="display: block;" transform="translate(288.453125, 4)"><path class="blocklyPath" id="blockly-8u" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="J6hHKzu6)Fv])!c6Q*2z_field_blockly-8v" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="1.22265625" y="9">C</text></g></g><g class="text blocklyBlock textField" data-id="5=MyuKRhKr#,HWY_P=Lg" style="display: block;" transform="translate(384.4453125, 4)"><path class="blocklyPath" id="blockly-8x" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="5=MyuKRhKr#,HWY_P=Lg_field_blockly-8y" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(15.1015625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="17.796875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">a1</text></g></g><g class="text blocklyBlock textField" data-id="6D%hfxJTJY.jJlH]EzVT" style="display: block;" transform="translate(543.9921875, 4)"><path class="blocklyPath" id="blockly-90" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="6D%hfxJTJY.jJlH]EzVT_field_blockly-91" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(15.1015625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="17.796875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">a2</text></g></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-89" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">define</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8a" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(63.1171875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="72.4609375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">local</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(52.4609375,9.5)"></image></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8b" class="blocklyLabelField" transform="translate(143.578125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">method</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8d" class="blocklyLabelField" transform="translate(265.3515625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">of</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8f" class="blocklyLabelField" transform="translate(344.453125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8h" class="blocklyLabelField" transform="translate(440.4453125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">:</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8i" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(453.7734375,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8j" class="blocklyLabelField" transform="translate(531.546875,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">,</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8k" class="blocklyLabelField" transform="translate(599.9921875,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">:</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8l" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(613.3203125,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8m" class="blocklyLabelField" transform="translate(691.09375,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">returns</text></g><g id="*X/t~$yv~Gs7~T*eroz(_field_blockly-8n" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(754.21875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="69.7734375" class="blocklyFieldRect blocklyDropdownRect" stroke="#39537e" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">float</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(49.7734375,9.5)"></image></g><path id="*X/t~$yv~Gs7~T*eroz(_connection_blockly-8p" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="*X/t~$yv~Gs7~T*eroz(_connection_blockly-88" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(209.3515625, 24)"></path><path id="*X/t~$yv~Gs7~T*eroz(_connection_blockly-8c" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(288.453125, 24)"></path><path id="*X/t~$yv~Gs7~T*eroz(_connection_blockly-8e" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(384.4453125, 24)"></path><path id="*X/t~$yv~Gs7~T*eroz(_connection_blockly-8g" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(543.9921875, 24)"></path><path id="*X/t~$yv~Gs7~T*eroz(_connection_blockly-8o" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(28, 48)"></path><path id="*X/t~$yv~Gs7~T*eroz(_connection_blockly-8q" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 104)"></path></g>
+</svg>
+</div>
+</figure>
+<p>A method with two parameters.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="56">
+<g class="docs_function_objectCall1 blocklyBlock" data-id="w]`wg3Rc,Qz$i)B0:dq^" transform="translate(4,4)"><path class="blocklyPath" id="blockly-93" stroke="#39537e" fill="#4c6fa8" d=" m 24,0  h 288 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -288 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id="^%4O,O0z@U0kLh|yT@NQ" style="display: block;" transform="translate(108.90625, 4)"><path class="blocklyPath" id="blockly-9b" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="^%4O,O0z@U0kLh|yT@NQ_field_blockly-9c" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(16.88671875,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14.2265625" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">m</text></g></g><g class="text blocklyBlock textField" data-id="U/K|Q]+CIdG;WUWr{Dss" style="display: block;" transform="translate(188.0078125, 4)"><path class="blocklyPath" id="blockly-9e" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="U/K|Q]+CIdG;WUWr{Dss_field_blockly-9f" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">1</text></g></g><g class="text blocklyBlock textField" data-id="=Kt[@AZ3-vei(aRX:e?m" style="display: block;" transform="translate(284, 4)"><path class="blocklyPath" id="blockly-9h" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="=Kt[@AZ3-vei(aRX:e?m_field_blockly-9i" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g id="w]`wg3Rc,Qz$i)B0:dq^_field_blockly-95" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">call method</text></g><g id="w]`wg3Rc,Qz$i)B0:dq^_field_blockly-97" class="blocklyLabelField" transform="translate(164.90625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">of</text></g><g id="w]`wg3Rc,Qz$i)B0:dq^_field_blockly-99" class="blocklyLabelField" transform="translate(244.0078125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><path id="w]`wg3Rc,Qz$i)B0:dq^_connection_blockly-94" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(108.90625, 24)"></path><path id="w]`wg3Rc,Qz$i)B0:dq^_connection_blockly-96" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(188.0078125, 24)"></path><path id="w]`wg3Rc,Qz$i)B0:dq^_connection_blockly-98" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(284, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Calls a method of a member and hands back its answer.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="56">
+<g class="docs_function_objectCall2 blocklyBlock" data-id="_7B+1WWAhN5z?If51Uwy" transform="translate(4,4)"><path class="blocklyPath" id="blockly-9k" stroke="#39537e" fill="#4c6fa8" d=" m 24,0  h 344 a 24 24 0 0,1 24,24  v 0 a 24 24 0 0,1 -24,24  V 48  h -344 a 24 24 0 0,1 -24,-24  v 0 a 24 24 0 0,1 24,-24 z
+"></path><g class="text blocklyBlock textField" data-id=";x8E,d*w-5flXvu$UI/[" style="display: block;" transform="translate(108.90625, 4)"><path class="blocklyPath" id="blockly-9t" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id=";x8E,d*w-5flXvu$UI/[_field_blockly-9u" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(16.88671875,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14.2265625" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">m</text></g></g><g class="text blocklyBlock textField" data-id="uFeLRcVQ|5/{aG1ACje=" style="display: block;" transform="translate(188.0078125, 4)"><path class="blocklyPath" id="blockly-9w" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="uFeLRcVQ|5/{aG1ACje=_field_blockly-9x" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="2.55078125" y="9">1</text></g></g><g class="text blocklyBlock textField" data-id="(t#|kb1KtC$f~0XQ5p!b" style="display: block;" transform="translate(284, 4)"><path class="blocklyPath" id="blockly-9z" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="(t#|kb1KtC$f~0XQ5p!b_field_blockly-a0" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g class="text blocklyBlock textField" data-id="1mtGcm^J`]j!j3;1R7Ph" style="display: block;" transform="translate(340, 4)"><path class="blocklyPath" id="blockly-a2" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="1mtGcm^J`]j!j3;1R7Ph_field_blockly-a3" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(17,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="14" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="7" y="9"></text></g></g><g id="_7B+1WWAhN5z?If51Uwy_field_blockly-9m" class="blocklyLabelField" transform="translate(12,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">call method</text></g><g id="_7B+1WWAhN5z?If51Uwy_field_blockly-9o" class="blocklyLabelField" transform="translate(164.90625,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">of</text></g><g id="_7B+1WWAhN5z?If51Uwy_field_blockly-9q" class="blocklyLabelField" transform="translate(244.0078125,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><path id="_7B+1WWAhN5z?If51Uwy_connection_blockly-9l" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(108.90625, 24)"></path><path id="_7B+1WWAhN5z?If51Uwy_connection_blockly-9n" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(188.0078125, 24)"></path><path id="_7B+1WWAhN5z?If51Uwy_connection_blockly-9p" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(284, 24)"></path><path id="_7B+1WWAhN5z?If51Uwy_connection_blockly-9r" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(340, 24)"></path></g>
+</svg>
+</div>
+</figure>
+<p>A method call with two values.</p>
+</div>
+<h3 id="modules">Modules</h3>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="289" height="64">
+<g class="docs_function_saveModule blocklyBlock" data-id="2M.U_)@csH?[I+l!.%xS" transform="translate(4,4)"><path class="blocklyPath" id="blockly-a5" stroke="#2f6853" fill="#3f8a6e" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 228.7109375 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -228.7109375  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="}rDt~(a3}%v%iTn|I!6}" style="display: block;" transform="translate(112.9296875, 4)"><path class="blocklyPath" id="blockly-ac" stroke="#000000" fill="#fff" d=" m 20,0  h 23.7890625 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -23.7890625 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="}rDt~(a3}%v%iTn|I!6}_field_blockly-ad" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(11,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="41.7890625" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">mylib</text></g></g><g class="text blocklyBlock textField" data-id="`Jo)BdkqMi=]TuMIfAkT" style="display: block;" transform="translate(224.7109375, 4)"><path class="blocklyPath" id="blockly-af" stroke="#000000" fill="#fff" d=" m 20,0  h 8 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -8 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="`Jo)BdkqMi=]TuMIfAkT_field_blockly-ag" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(12.00390625,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="23.9921875" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">f, g</text></g></g><g id="2M.U_)@csH?[I+l!.%xS_field_blockly-a7" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">save module</text></g><g id="2M.U_)@csH?[I+l!.%xS_field_blockly-a9" class="blocklyLabelField" transform="translate(184.71875,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">with</text></g><path id="2M.U_)@csH?[I+l!.%xS_connection_blockly-aa" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="2M.U_)@csH?[I+l!.%xS_connection_blockly-a6" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 24.7890625 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -24.7890625 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(112.9296875, 24)"></path><path id="2M.U_)@csH?[I+l!.%xS_connection_blockly-a8" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 9 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -9 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(224.7109375, 24)"></path><path id="2M.U_)@csH?[I+l!.%xS_connection_blockly-ab" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Saves the named functions (and classes) into a module file, so other
+projects can load them.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="191" height="64">
+<g class="docs_function_loadModule blocklyBlock" data-id="{27@Tix{U8__cSsfFPxu" transform="translate(4,4)"><path class="blocklyPath" id="blockly-ai" stroke="#2f6853" fill="#3f8a6e" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 130.015625 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -130.015625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="JIK2KK-c]1W^Lxih[W6^" style="display: block;" transform="translate(110.2265625, 4)"><path class="blocklyPath" id="blockly-an" stroke="#000000" fill="#fff" d=" m 20,0  h 23.7890625 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -23.7890625 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="JIK2KK-c]1W^Lxih[W6^_field_blockly-ao" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(11,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="41.7890625" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">mylib</text></g></g><g id="{27@Tix{U8__cSsfFPxu_field_blockly-ak" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">load module</text></g><path id="{27@Tix{U8__cSsfFPxu_connection_blockly-al" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="{27@Tix{U8__cSsfFPxu_connection_blockly-aj" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 24.7890625 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -24.7890625 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(110.2265625, 24)"></path><path id="{27@Tix{U8__cSsfFPxu_connection_blockly-am" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Loads a module into this project. Its blocks appear in the palette
+and work right away.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="64">
+<g class="docs_function_deleteModule blocklyBlock" data-id="-:3=QOgRW`4C(*4Avvn`" transform="translate(4,4)"><path class="blocklyPath" id="blockly-aq" stroke="#2f6853" fill="#3f8a6e" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 143.3671875 a 4 4 0 0,1 4,4  v 8  V 44  V 44 a 4 4 0 0,1 -4,4  h -143.3671875  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g class="text blocklyBlock textField" data-id="Bh{2-uz!.d9JJ4$e,goz" style="display: block;" transform="translate(123.578125, 4)"><path class="blocklyPath" id="blockly-av" stroke="#000000" fill="#fff" d=" m 20,0  h 23.7890625 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -23.7890625 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="Bh{2-uz!.d9JJ4$e,goz_field_blockly-aw" class="blocklyField blocklyInputField blocklyTextInputField blocklyNonEditableField" transform="translate(11,11)"><rect rx="4" ry="4" x="0" y="0" height="18" width="41.7890625" class="blocklyFieldRect" style="display: none;"></rect><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">mylib</text></g></g><g id="-:3=QOgRW`4C(*4Avvn`_field_blockly-as" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">delete module</text></g><path id="-:3=QOgRW`4C(*4Avvn`_connection_blockly-at" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="-:3=QOgRW`4C(*4Avvn`_connection_blockly-ar" class="blocklyHighlightedConnectionPath" style="display: none;" d=" M 19.5,-22  h 24.7890625 a 22 22 0 0,1 22,22  v 0 a 22 22 0 0,1 -22,22  h -24.7890625 a 22 22 0 0,1 -22,-22  v 0 a 22 22 0 0,1 22,-22 z" transform="translate(123.578125, 24)"></path><path id="-:3=QOgRW`4C(*4Avvn`_connection_blockly-au" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Deletes a saved module file.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="48">
+<g class="docs_function_moduleList blocklyBlock" data-id="uA|]h~@#II{5U.!uDfcj" transform="translate(4,4)"><path class="blocklyPath" id="blockly-ay" stroke="#2f6853" fill="#3f8a6e" d=" m 20,0  h 49.7890625 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -49.7890625 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="uA|]h~@#II{5U.!uDfcj_field_blockly-az" class="blocklyLabelField" transform="translate(12,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">modules</text></g></g>
+</svg>
+</div>
+</figure>
+<p>Lists the saved module names, separated by spaces.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48">
+<g class="docs_function_moduleHome blocklyBlock" data-id="b3bD/crD9UeLh3afo02$" transform="translate(4,4)"><path class="blocklyPath" id="blockly-b1" stroke="#2f6853" fill="#3f8a6e" d=" m 20,0  h 131.609375 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -131.609375 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="b3bD/crD9UeLh3afo02$_field_blockly-b2" class="blocklyLabelField" transform="translate(12,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">where modules live</text></g></g>
+</svg>
+</div>
+</figure>
+<p>Shows the folder where modules are saved.</p>
+</div>
+<h2 id="how-to-use-it">How to use it</h2>
+<h3 id="make-your-first-function">Make your first function</h3>
+<ol type="1">
+<li>Drag <strong>define function</strong> onto the workspace and type a
+name, for example <code>double</code>.</li>
+<li>Put the steps inside the C shape. To make a number, use
+<code>return (param x × 2)</code>.</li>
+<li>In a script, say
+<code>say (call function double with 21)</code>.</li>
+<li>Click the flag. The sprite says <code>42</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> the small menu after each parameter name picks
+the type — <code>float</code> for numbers, <code>text</code> for words.
+The type is only a label to help you remember; Scratch still lets you
+put anything in.</p>
+</blockquote>
+<h3 id="make-a-class">Make a class</h3>
+<ol type="1">
+<li>Drag <strong>define class</strong> and name it <code>Pet</code>,
+with fields <code>name</code>, <code>hunger</code>, <code>happy</code>
+(three slots are on the block; add a <strong>give class … field
+…</strong> block for any more). A parent can go in the
+<code>extends</code> slot, or in a separate <strong>make class … extend
+…</strong> block. Or start from the clean <strong>define class</strong>
+(name only) and declare the parent and every field with those two
+blocks.</li>
+<li>Drag <strong>new object</strong> and pick <code>Pet</code>. You get
+a member number. &gt; Add or rename fields <strong>before</strong> you
+create objects: once an object exists, changing &gt; the field list of
+its class answers with a <code>✗</code> warning instead of reading wrong
+data.</li>
+<li>Use <strong>object field</strong> / <strong>set object
+field</strong> to read and change that member’s fields.</li>
+<li>Add a method: <strong>define method</strong> <code>feed</code> on
+<code>Pet</code>, then use <strong>call method</strong> on a
+member.</li>
+</ol>
+<p>Each new object is its own Pet. One Pet can be hungry while another
+is not.</p>
+<h3 id="save-a-module">Save a module</h3>
+<ol type="1">
+<li>Write and test your own blocks in the <strong>Functions</strong> and
+<strong>Classes</strong> categories.</li>
+<li>Drag <strong>save module</strong> and name it <code>tools</code>,
+listing the block names: <code>jump, dash</code>.</li>
+<li>In another project, drag <strong>load module</strong> and type
+<code>tools</code>. The blocks show up in the palette, ready to
+use.</li>
+</ol>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>A function’s name and its scope (local or global) belong to its
+defining block. Rename it and the call blocks stop matching — use
+<strong>delete function</strong> and define again.</li>
+<li><strong>Break out of the loop</strong> and <strong>skip this
+round</strong> only do something inside a loop.</li>
+<li>Classes can inherit: a <code>Dog</code> class can inherit
+<code>Pet</code> and reuse its fields and methods.</li>
+<li><strong>No multiple inheritance</strong>: a class has at most one
+parent. A chain (A extends B, B extends C) is fine; two different
+parents for the same class is refused.</li>
+<li>Modules save the block definitions, not the data. Each project keeps
+its own values.</li>
+</ul>
+
+<footer>Extra block packs guide. The blocks are drawn with Scratch's own block renderer, the same one the editor uses.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[Trigger]
+# The "scratch3" package owns /usr/lib/scratch3. Installing or upgrading it replaces
+# app/docs/ and silently removes the extension docs, so put them back afterwards.
+# @REPO@ is filled in by: tools/install-docs.sh --install-hook
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = scratch3
+
+[Action]
+Description = Restoring Scratch extension docs (app/docs is owned by the scratch3 package)
+When = PostTransaction
+Exec = "@REPO@/tools/install-docs.sh" --quiet

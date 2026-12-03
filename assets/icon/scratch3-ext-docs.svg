@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"
+     viewBox="0 0 512 512">
+  <title>Scratch Extensions Docs</title>
+  <defs>
+    <linearGradient id="bgFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#4C1D95"/>
+    </linearGradient>
+  </defs>
+  <rect id="bg" x="40" y="40" width="432" height="432"
+        rx="96" fill="url(#bgFill)"/>
+  <rect id="page" x="146" y="96" width="220" height="320" rx="20"
+        fill="#FFFFFF"/>
+  <path id="fold" d="M 310 96 L 366 96 L 366 152 Z" fill="#D1D5DB"/>
+  <rect id="tile1" x="162" y="162" width="84" height="84" rx="18" fill="#FFAB19"/>
+  <rect id="tile2" x="266" y="162" width="84" height="84" rx="18" fill="#4C97FF"/>
+  <rect id="tile3" x="162" y="266" width="84" height="84" rx="18" fill="#4CBF56"/>
+  <rect id="tile4" x="266" y="266" width="84" height="84" rx="18" fill="#9966FF"/>
+</svg>

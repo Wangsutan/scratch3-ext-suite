@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Scratch Extensions Docs
+Name[zh_CN]=Scratch 扩展文档
+Comment=Offline HTML guide for the Functions, Dictionary, Gamepad and AI block packs
+Comment[zh_CN]=函数/字典/手柄/AI 四个扩展积木包的使用说明（离线 HTML）
+Exec="@REPO@/tools/open-docs.sh" "@DOCS@/index.html"
+Icon=scratch3-ext-docs
+Terminal=false
+Categories=Education;
+MimeType=text/html;

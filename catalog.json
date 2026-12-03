@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "extensions": [
+    {
+      "id": "function",
+      "name": "Functions and classes/objects",
+      "nameEn": "Functions, classes and objects",
+      "preload": "function-preload.js",
+      "default": true,
+      "source": {
+        "repo": "../scratch3-function",
+        "commit": "63900a2638ffed219cabeb27ecb7509003fbf3aa",
+        "note": "includes 4f5b041, the three-way split into functions / classes and objects / modules, plus the later i18n"
+      }
+    },
+    {
+      "id": "dictionary",
+      "name": "Dictionary",
+      "nameEn": "Dictionary",
+      "preload": "dictionary-preload.js",
+      "default": true,
+      "source": {
+        "repo": "../scratch3-dictionary",
+        "commit": "c872c7173b122ab05e3960d776277d5926b3f16f"
+      }
+    },
+    {
+      "id": "gamepad",
+      "name": "Gamepad",
+      "nameEn": "Gamepad",
+      "preload": "preload.js",
+      "default": true,
+      "source": {
+        "repo": "../scratch3-gamepad",
+        "commit": "e29a25ff596e11cb4c56639a13ae9c5e9bc17a2a"
+      }
+    },
+    {
+      "id": "ai",
+      "name": "AI (ask a model)",
+      "nameEn": "AI (ask a model)",
+      "preload": "ai-preload.js",
+      "default": true,
+      "source": {
+        "repo": "../scratch3-ai",
+        "commit": "2fd811780180ef1a59107058021e906a932c6921"
+      }
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Extra block packs for Scratch — Scratch extras</title>
+<style>.site-nav{display:flex;gap:4px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e4e8;position:sticky;top:0;z-index:5}
+.site-nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:#3b3f48;font-size:14px}
+.site-nav a:hover{background:#eef0f4}
+.site-nav a[aria-current=page]{background:#22242a;color:#fff}
+body{margin:0;background:#f6f7f9;color:#22242a;font:16px/1.65 system-ui,'Segoe UI',Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:26px 22px 90px}
+h1{font-size:1.75em;line-height:1.25;margin:.2em 0 .6em;border-bottom:1px solid #e3e4e8;padding-bottom:.35em}
+h2{font-size:1.3em;margin:1.6em 0 .5em}
+h3{font-size:1.1em;margin:1.3em 0 .4em;color:#3b3f48}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0 1em;padding-left:1.4em}
+table{border-collapse:collapse;margin:.8em 0;width:100%}
+th,td{border:1px solid #dfe1e6;padding:7px 11px;text-align:left;vertical-align:top}
+th{background:#eef0f4}
+blockquote{margin:.9em 0;padding:8px 14px;border-left:3px solid #b8bdc7;background:#fff;color:#4a4f5a;border-radius:0 6px 6px 0}
+code{background:#eef0f4;border-radius:4px;padding:0 .35em;font-size:.92em}
+a{color:#0b57d0}
+.blockcard{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start;margin:10px 0;padding:10px 14px;border:1px solid #e3e4e8;border-radius:10px;background:#fff}
+.blockcard figure{margin:0;flex:0 0 auto}
+.blockcard p{margin:0;flex:1 1 260px;padding-top:6px;font-size:.95em;color:#33363d}
+.scene{margin:0;min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.scene .scratch-renderer{width:max-content}
+.scene svg{display:block;max-width:none;height:auto}
+.scene::-webkit-scrollbar{height:8px}
+.scene::-webkit-scrollbar-thumb{background:#c9cdd4;border-radius:4px}
+.blockcard figure.scene{flex:0 1 auto;min-width:0}
+@media (max-width:700px){.blockcard{flex-direction:column;align-items:stretch}.blockcard p{flex-basis:auto;width:100%;padding-top:0}}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid #e3e4e8;font-size:.85em;color:#6b707b}
+@media print{.site-nav{display:none}body{background:#fff}main{max-width:none}.blockcard{break-inside:avoid}}
+</style>
+<style>.scratch-renderer.classic-theme .blocklyText, .scratch-renderer.classic-theme .blocklyFlyoutLabelText { font: bold 12pt "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; }
+.scratch-renderer.classic-theme .blocklyTextInputBubble textarea { font-weight: normal; }
+.scratch-renderer.classic-theme .blocklyText { fill: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyNonEditableField > rect:not(.blocklyDropdownRect), .scratch-renderer.classic-theme .blocklyEditableField > rect:not(.blocklyDropdownRect) { fill: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyNonEditableField > text, .scratch-renderer.classic-theme .blocklyEditableField > text, .scratch-renderer.classic-theme .blocklyNonEditableField > g > text, .scratch-renderer.classic-theme .blocklyEditableField > g > text { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyFlyoutLabelText { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyText.blocklyBubbleText { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.classic-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath { stroke: rgb(255, 255, 255); stroke-width: 2; }
+.scratch-renderer.classic-theme .blocklyHtmlInput { font-family: "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; font-weight: bold; color: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyDropdownText { fill: rgb(255, 255, 255) !important; }
+.scratch-renderer.classic-theme.blocklyWidgetDiv .blocklyMenuItem, .scratch-renderer.classic-theme.blocklyDropDownDiv .blocklyMenuItem { font-family: "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; }
+.scratch-renderer.classic-theme.blocklyDropDownDiv .blocklyMenuItemContent { color: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyHighlightedConnectionPath { stroke: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyDisabledPattern > .blocklyOutlinePath { fill: var(--blocklyDisabledPattern); }
+.scratch-renderer.classic-theme .blocklyInsertionMarker > .blocklyPath { fill-opacity: 0.2; stroke: none; }
+.scratch-renderer.classic-theme .blocklySelected > .blocklyPath.blocklyPathSelected { fill: none; filter: var(--blocklySelectedGlowFilter); }
+.scratch-renderer.classic-theme .blocklyReplaceable > .blocklyPath { filter: var(--blocklyReplacementGlowFilter); }
+.blocklySvg { background-color: rgb(255, 255, 255); outline: none; overflow: hidden; position: absolute; display: block; }
+.blocklyWidgetDiv { display: none; position: absolute; z-index: 99999; }
+.injectionDiv { height: 100%; position: relative; overflow: hidden; touch-action: none; user-select: none; }
+.blocklyBlockCanvas.blocklyCanvasTransitioning, .blocklyBubbleCanvas.blocklyCanvasTransitioning { transition: transform 0.5s; }
+.blocklyEmboss { filter: var(--blocklyEmbossFilter); }
+.blocklyTooltipDiv { background-color: rgb(255, 255, 199); border: 1px solid rgb(221, 221, 204); box-shadow: rgba(0, 0, 0, 0.15) 4px 4px 20px 1px; color: rgb(0, 0, 0); display: none; font: 9pt sans-serif; opacity: 0.9; padding: 2px; position: absolute; z-index: 100000; }
+.blocklyDropDownDiv { position: absolute; left: 0px; top: 0px; z-index: 1000; display: none; border: 1px solid rgb(218, 220, 224); background-color: rgb(255, 255, 255); border-radius: 2px; padding: 4px; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 3px 1px; }
+.blocklyDropDownDiv:focus { box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 6px 1px; }
+.blocklyDropDownContent { max-height: 300px; }
+.blocklyDropDownArrow { position: absolute; left: 0px; top: 0px; width: 16px; height: 16px; z-index: -1; background-color: inherit; border-top-width: 1px; border-top-style: solid; border-left-width: 1px; border-left-style: solid; border-top-left-radius: 4px; border-color: inherit; }
+.blocklyHighlighted > .blocklyPath { filter: var(--blocklyEmbossFilter); }
+.blocklyHighlightedConnectionPath { fill: none; stroke: rgb(255, 204, 51); stroke-width: 4px; }
+.blocklyPathLight { fill: none; stroke-linecap: round; stroke-width: 1; }
+.blocklySelected > .blocklyPathLight { display: none; }
+.blocklyDraggable { cursor: -webkit-grab; }
+.blocklyDragging { cursor: -webkit-grabbing; pointer-events: auto; }
+.blocklyDraggable:active { cursor: -webkit-grabbing; }
+.blocklyDragging.blocklyDraggingDelete, .blocklyDragging.blocklyDraggingDelete .blocklyField { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyDragging > .blocklyPath, .blocklyDragging > .blocklyPathLight { fill-opacity: 0.8; stroke-opacity: 0.8; }
+.blocklyDragging > .blocklyPathDark { display: none; }
+.blocklyDisabledPattern > .blocklyPath { fill: var(--blocklyDisabledPattern); fill-opacity: 0.5; stroke-opacity: 0.5; }
+.blocklyDisabled > .blocklyPathLight, .blocklyDisabled > .blocklyPathDark { display: none; }
+.blocklyInsertionMarker > .blocklyPath, .blocklyInsertionMarker > .blocklyPathLight, .blocklyInsertionMarker > .blocklyPathDark { fill-opacity: 0.2; stroke: none; }
+.blocklyNonEditableField > text { pointer-events: none; }
+.blocklyFlyout { position: absolute; z-index: 20; }
+.blocklyText text { cursor: default; }
+.blocklySvg text { user-select: none; cursor: inherit; }
+.blocklyIconGroup { cursor: default; }
+.blocklyIconGroup:not(:hover):not(:focus), .blocklyIconGroupReadonly { opacity: 0.6; }
+.blocklyIconShape { fill: rgb(0, 0, 255); stroke: rgb(255, 255, 255); stroke-width: 1px; }
+.blocklyIconSymbol { fill: rgb(255, 255, 255); }
+.blocklyMinimalBody { margin: 0px; padding: 0px; height: 100%; }
+.blocklyHtmlInput { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 4px; height: 100%; margin: 0px; outline: none; padding: 0px; width: 100%; text-align: center; display: block; box-sizing: border-box; }
+input.blocklyHtmlInput[type="number"]::-webkit-inner-spin-button, input.blocklyHtmlInput[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0px; }
+input[type="number"] { }
+.blocklyMainBackground { stroke-width: 1; stroke: rgb(198, 198, 198); }
+.blocklyMutatorBackground { fill: rgb(255, 255, 255); stroke: rgb(221, 221, 221); stroke-width: 1; }
+.blocklyFlyoutBackground { fill: rgb(221, 221, 221); fill-opacity: 0.8; }
+.blocklyMainWorkspaceScrollbar { z-index: 20; }
+.blocklyFlyoutScrollbar { z-index: 30; }
+.blocklyScrollbarHorizontal, .blocklyScrollbarVertical { position: absolute; outline: none; }
+.blocklyScrollbarBackground { opacity: 0; pointer-events: none; }
+.blocklyScrollbarHandle { fill: rgb(204, 204, 204); }
+.blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyScrollbarHandle:hover { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarHandle { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyFlyout .blocklyScrollbarHandle:hover { fill: rgb(170, 170, 170); }
+.blocklyInvalidInput { background: rgb(255, 170, 170); }
+.blocklyVerticalMarker { stroke-width: 3px; fill: rgba(255, 255, 255, 0.5); pointer-events: none; }
+.blocklyComputeCanvas { position: absolute; width: 0px; height: 0px; }
+.blocklyNoPointerEvents { pointer-events: none; }
+.blocklyContextMenu { border-radius: 4px; max-height: 100%; }
+.blocklyDropdownMenu { border-radius: 2px; padding: 0px !important; }
+.blocklyDropdownMenu .blocklyMenuItem { padding-left: 28px; }
+.blocklyDropdownMenu .blocklyMenuItemRtl { padding-left: 5px; padding-right: 28px; }
+.blocklyWidgetDiv .blocklyMenu { user-select: none; background: rgb(255, 255, 255); border: 1px solid transparent; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 3px 1px; font: 13px Arial, sans-serif; margin: 0px; outline: none; padding: 4px 0px; position: absolute; overflow: hidden auto; max-height: 100%; z-index: 20000; }
+.blocklyWidgetDiv .blocklyMenu:focus { box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 6px 1px; }
+.blocklyDropDownDiv .blocklyMenu { user-select: none; background: inherit; border: inherit; font: 13px "Helvetica Neue", Helvetica, sans-serif; outline: none; overflow: hidden auto; max-height: 100%; z-index: 20000; }
+.blocklyMenuItem { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(0, 0, 0); cursor: pointer; list-style: none; margin: 0px; min-width: 7em; padding: 6px 15px; white-space: nowrap; }
+.blocklyMenuItemDisabled { color: rgb(204, 204, 204); cursor: inherit; }
+.blocklyMenuItemHighlight { background-color: rgba(0, 0, 0, 0.1); }
+.blocklyMenuItemSelected .blocklyMenuItemCheckbox { background: url("https://blockly-demo.appspot.com/static/media/sprites.png") -48px -16px no-repeat; float: left; margin-left: -24px; width: 16px; height: 16px; position: static; display: block; }
+.blocklyMenuItemRtl .blocklyMenuItemCheckbox { float: right; margin-right: -24px; }
+.blocklyMenuSeparator { background-color: rgb(204, 204, 204); height: 1px; border: 0px; margin-left: 4px; margin-right: 4px; }
+.blocklyBlockDragSurface, .blocklyAnimationLayer { position: absolute; inset: 0px; z-index: 80; pointer-events: none; overflow: visible !important; }
+.blocklyField { cursor: default; }
+.blocklyInputField { cursor: text; }
+.blocklyDragging .blocklyField, .blocklyDragging .blocklyIconGroup { cursor: grabbing; }
+.blocklyActiveFocus:is(.blocklyFlyout, .blocklyWorkspace, .blocklyField, .blocklyPath, .blocklyHighlightedConnectionPath, .blocklyComment, .blocklyBubble, .blocklyIconGroup, .blocklyTextarea) { outline: none; }
+.blocklyZoom > image, .blocklyZoom > svg > image { opacity: 0.4; }
+.blocklyZoom > image:hover, .blocklyZoom > svg > image:hover { opacity: 0.6; }
+.blocklyZoom > image:active, .blocklyZoom > svg > image:active { opacity: 0.8; }
+.blocklyToast { font-size: 1.2rem; position: absolute; bottom: -10rem; right: 2rem; padding: 1rem; color: black; background-color: white; border: 2px solid black; border-radius: 0.4rem; z-index: 999; display: flex; align-items: center; gap: 0.8rem; line-height: 1.5; transition: bottom 0.3s ease-out; }
+.blocklyToast .blocklyToastMessage { }
+.blocklyToast .blocklyToastCloseButton { margin: 0px; padding: 0.2rem; background-color: transparent; color: black; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; cursor: pointer; }
+.injectionDiv { --commentFillColour: #FFFCC7; --commentBorderColour: #F2E49B; }
+.blocklyComment .blocklyTextarea { background-color: var(--commentFillColour); border: 1px solid var(--commentBorderColour); box-sizing: border-box; display: block; outline: 0px; padding: 5px; resize: none; width: 100%; height: 100%; }
+.blocklyReadonly.blocklyComment .blocklyTextarea { cursor: inherit; }
+.blocklyDeleteIcon { width: 20px; height: 20px; display: none; cursor: pointer; }
+.blocklyFoldoutIcon { width: 20px; height: 20px; transform-origin: 12px 12px; cursor: pointer; }
+.blocklyResizeHandle { width: 12px; height: 12px; cursor: se-resize; }
+.blocklyReadonly.blocklyComment .blocklyResizeHandle { cursor: inherit; }
+.blocklyCommentTopbarBackground { fill: var(--commentBorderColour); height: 24px; }
+.blocklyComment .blocklyCommentPreview.blocklyText { fill: rgb(0, 0, 0); dominant-baseline: middle; visibility: hidden; }
+.blocklyCollapsed.blocklyComment .blocklyCommentPreview { visibility: visible; }
+.blocklyCollapsed.blocklyComment .blocklyCommentForeignObject, .blocklyCollapsed.blocklyComment .blocklyResizeHandle { display: none; }
+.blocklyCollapsed.blocklyComment .blocklyFoldoutIcon { transform: rotate(-90deg); }
+.blocklyRTL .blocklyCommentTopbar { transform: scale(-1, 1); }
+.blocklyRTL .blocklyCommentForeignObject { direction: rtl; }
+.blocklyRTL .blocklyCommentPreview { transform: scale(-1, 1); direction: rtl; }
+.blocklyRTL .blocklyResizeHandle { transform: scale(-1, 1); cursor: sw-resize; }
+.blocklyCommentHighlight { fill: none; }
+.blocklyCommentText.blocklyActiveFocus { border-color: rgb(255, 204, 51); border-width: 2px; }
+.blocklySelected .blocklyCommentHighlight { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyCollapsed.blocklySelected .blocklyCommentHighlight { stroke: none; }
+.blocklyCollapsed.blocklySelected .blocklyCommentTopbarBackground { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyTextInputBubble .blocklyTextarea { background-color: var(--commentFillColour); border: 0px; box-sizing: border-box; display: block; outline: 0px; padding: 5px; resize: none; width: 100%; height: 100%; }
+.blocklyFlyoutButton { fill: rgb(136, 136, 136); cursor: default; }
+.blocklyFlyoutButtonShadow { fill: rgb(102, 102, 102); }
+@media (hover: hover) {
+  .blocklyFlyoutButton:hover { fill: rgb(170, 170, 170); }
+}
+.blocklyFlyoutButton:active { fill: rgb(170, 170, 170); }
+.blocklyFlyoutLabel { cursor: default; }
+.blocklyFlyoutLabelBackground { opacity: 0; }
+.blocklyToolboxCategory:not(.blocklyToolboxSelected):hover { background-color: rgba(255, 255, 255, 0.2); }
+.blocklyToolbox[layout="h"] .blocklyToolboxCategoryContainer { margin: 1px 5px 1px 0px; }
+.blocklyToolbox[dir="RTL"][layout="h"] .blocklyToolboxCategoryContainer { margin: 1px 0px 1px 5px; }
+.blocklyToolboxCategory { height: 22px; line-height: 22px; margin-bottom: 3px; padding-right: 8px; white-space: nowrap; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategory { margin-left: 8px; padding-right: 0px; }
+.blocklyToolboxCategoryIcon { background-image: url("https://blockly-demo.appspot.com/static/media/sprites.png"); height: 16px; vertical-align: middle; visibility: hidden; width: 16px; }
+.blocklyToolboxCategoryIconClosed { background-position: -32px -1px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategoryIconClosed { background-position: 0px -1px; }
+.blocklyToolboxSelected > .blocklyToolboxCategoryIconClosed { background-position: -32px -17px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxSelected > .blocklyToolboxCategoryIconClosed { background-position: 0px -17px; }
+.blocklyToolboxCategoryIconOpen { background-position: -16px -1px; }
+.blocklyToolboxSelected > .blocklyToolboxCategoryIconOpen { background-position: -16px -17px; }
+.blocklyToolboxCategoryLabel { cursor: default; font: 16px sans-serif; padding: 0px 3px; vertical-align: middle; }
+.blocklyToolboxDelete .blocklyToolboxCategoryLabel { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: rgb(255, 255, 255); }
+.blocklyTreeSeparator { border-bottom: 1px solid rgb(229, 229, 229); height: 0px; margin: 5px 0px; }
+.blocklyToolbox[layout="h"] .blocklyTreeSeparator { border-right: 1px solid rgb(229, 229, 229); border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; height: auto; margin: 0px 5px; padding: 5px 0px; width: 0px; }
+.blocklyToolboxDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxGrab { cursor: -webkit-grabbing; }
+.blocklyToolbox { box-sizing: border-box; user-select: none; background-color: rgb(221, 221, 221); overflow: visible auto; padding: 4px 0px; position: absolute; z-index: 70; -webkit-tap-highlight-color: transparent; }
+.blocklyToolboxCategoryGroup { display: flex; flex-flow: column wrap; }
+.blocklyToolboxCategoryGroup:focus { outline: none; }
+:root { --colour-text: #FFFFFF; --colour-workspace: #F9F9F9; --colour-toolboxHover: #4C97FF; --colour-toolboxSelected: #e9eef2; --colour-toolboxText: #575E75; --colour-toolbox: #FFFFFF; --colour-flyout: #F9F9F9; --colour-scrollbar: #CECDCE; --colour-scrollbarHover: #CECDCE; --colour-textField: #FFFFFF; --colour-textFieldText: #575E75; --colour-insertionMarker: #000000; --colour-stackGlow: #FFF200; --colour-replacementGlow: #FFFFFF; --colour-colourPickerStroke: #FFFFFF; --colour-fieldShadow: rgba(0,0,0,0.1); --colour-dropDownShadow: rgba(0, 0, 0, .3); --colour-numPadBackground: #547AB2; --colour-numPadBorder: #435F91; --colour-numPadActiveBackground: #435F91; --colour-numPadText: white; --colour-valueReportBackground: #FFFFFF; --colour-valueReportBorder: #AAAAAA; --colour-contextualMenuHover: rgba(77, 151, 255, .25); --colour-menuHover: rgba(0, 0, 0, .2); }
+.blocklySvg { background-color: var(--colour-workspace); outline: none; overflow: hidden; position: absolute; display: block; }
+.blocklyRelativeWrapper { position: relative; width: 100%; height: 100%; }
+.blocklyWidgetDiv { display: none; position: absolute; z-index: 99999; }
+.injectionDiv { height: 100%; position: relative; overflow: hidden; touch-action: none; }
+.injectionDiv.boundless { overflow: visible; }
+.blocklyNonSelectable { user-select: none; }
+.blocklyBlockCanvas.blocklyCanvasTransitioning, .blocklyBubbleCanvas.blocklyCanvasTransitioning { transition: none; }
+.blocklyWidgetDiv.fieldTextInput { overflow: hidden; border: 1px solid; box-sizing: border-box; transform-origin: 0px 0px; }
+.blocklyWidgetDiv.fieldTextInput.removableTextInput { overflow: visible; }
+.blocklyTextDropDownArrow { position: absolute; }
+.blocklyTextRemoveIcon { position: absolute; width: 24px; height: 24px; top: -40px; left: 50%; margin-left: -12px; cursor: pointer; }
+.blocklyWsDragSurface { display: none; position: absolute; top: 0px; left: 0px; }
+.blocklyWsDragSurface.blocklyOverflowVisible { overflow: visible; }
+.blocklyTooltipDiv { background-color: rgb(255, 255, 199); border: 1px solid rgb(221, 221, 204); box-shadow: rgba(0, 0, 0, 0.15) 4px 4px 20px 1px; color: rgb(0, 0, 0); display: none; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 9pt; opacity: 0.9; padding: 2px; position: absolute; z-index: 100000; }
+.blocklyDropDownDiv { position: fixed; left: 0px; top: 0px; z-index: 1000; display: none; border: 1px solid; border-radius: 4px; box-shadow: 0px 0px 8px 1px var(--colour-dropDownShadow); padding: 4px; user-select: none; min-height: 15px; }
+.blocklyDropDownContent { max-height: 300px; }
+.blocklyDropDownArrow { position: absolute; left: 0px; top: 0px; width: 16px; height: 16px; z-index: -1; background-color: inherit; border-color: inherit; }
+.blocklyDropDownButton { display: inline-block; float: left; padding: 0px; margin: 4px; border-radius: 4px; outline: none; border: 1px solid; transition: box-shadow 0.1s; cursor: pointer; }
+.blocklyDropDownButtonHover { box-shadow: 0px 0px 0px 4px var(--colour-fieldShadow); }
+.blocklyDropDownButton:active { box-shadow: 0px 0px 0px 6px var(--colour-fieldShadow); }
+.blocklyDropDownButton > img { width: 80%; height: 80%; margin-top: 5%; }
+.blocklyDropDownPlaceholder { display: inline-block; float: left; padding: 0px; margin: 4px; }
+.blocklyNumPadButton { display: inline-block; float: left; padding: 0px; width: 48px; height: 48px; margin: 4px; border-radius: 4px; background: var(--colour-numPadBackground); color: var(--colour-numPadText); outline: none; border: 1px solid var(--colour-numPadBorder); cursor: pointer; font-weight: 600; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.blocklyNumPadButton > img { margin-top: 10%; width: 80%; height: 80%; }
+.blocklyNumPadButton:active { background: var(--colour-numPadActiveBackground); -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.arrowTop { border-top-width: 1px; border-top-style: solid; border-left-width: 1px; border-left-style: solid; border-top-left-radius: 4px; border-color: inherit; }
+.arrowBottom { border-bottom-width: 1px; border-bottom-style: solid; border-right-width: 1px; border-right-style: solid; border-bottom-right-radius: 4px; border-color: inherit; }
+.valueReportBox { min-width: 50px; max-width: 300px; max-height: 200px; overflow: auto; overflow-wrap: break-word; text-align: center; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.8em; color: var(--colour-textFieldText); }
+.blocklyResizeSE { cursor: se-resize; fill: rgb(170, 170, 170); }
+.blocklyResizeSW { cursor: sw-resize; fill: rgb(170, 170, 170); }
+.blocklyResizeLine { stroke: rgb(136, 136, 136); stroke-width: 1; }
+.blocklyHighlightedConnectionPath { fill: none; stroke: rgb(255, 204, 51); stroke-width: 4px; }
+.blocklyPath { stroke-width: 1px; }
+.blocklySelected > .blocklyPath { }
+.blocklySelected > .blocklyPathLight { display: none; }
+.blocklyDraggable { cursor: -webkit-grab; }
+.blocklyDragging { cursor: -webkit-grabbing; }
+:not(.blocklyDragging) > .blocklyDragging { filter: drop-shadow(rgba(0, 0, 0, 0.6) 0px 0px 6px); }
+.blocklyDraggable:active { cursor: -webkit-grabbing; }
+.blocklyBlockDragSurface .blocklyDraggable { cursor: -webkit-grabbing; }
+.blocklyDragging.blocklyDraggingDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyDragging.blocklyDraggingMouseThrough { pointer-events: none; }
+.blocklyToolboxDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxGrab { cursor: -webkit-grabbing; }
+.blocklyDragging > .blocklyPath, .blocklyDragging > .blocklyPathLight { fill-opacity: 1; stroke-opacity: 1; }
+.blocklyDragging > .blocklyPath { }
+.blocklyDisabled > .blocklyPath { fill-opacity: 0.5; stroke-opacity: 0.5; }
+.blocklyInsertionMarker > .blocklyPath { stroke: none; }
+.blocklyText { fill: var(--colour-text); font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; font-weight: 500; }
+.blocklyTextTruncated { font-size: 11pt; }
+.blocklyNonEditableText > text { pointer-events: none; }
+.blocklyNonEditableText > text, .blocklyEditableText > text { fill: var(--colour-textFieldText); }
+.blocklyEditableText > .blocklyEditableLabel { fill: rgb(255, 255, 255); }
+.blocklyDropdownText { }
+.blocklyBubbleText { fill: var(--colour-textFieldText); }
+.blocklyFlyout { position: absolute; z-index: 20; }
+.blocklyFlyoutButton { fill: none; pointer-events: all; }
+.blocklyFlyoutButtonBackground { stroke: rgb(198, 198, 198); }
+.blocklyFlyoutButtonShadow { fill: transparent; }
+.blocklyFlyoutButton:hover { fill: white; cursor: pointer; }
+.blocklyFlyoutLabel { cursor: default; }
+.blocklyFlyoutLabelBackground { opacity: 0; }
+.blocklyTouchTargetBackground { fill: transparent; cursor: pointer; }
+.scratch-renderer.default-theme .blocklyFlyoutLabelText, .scratch-renderer.high-contrast-theme .blocklyFlyoutLabelText { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 14pt; fill: rgb(87, 94, 117); font-weight: bold; }
+.scratch-renderer.default-theme .blocklyText, .scratch-renderer.default-theme .blocklyHtmlInput, .scratch-renderer.high-contrast-theme .blocklyText, .scratch-renderer.high-contrast-theme .blocklyHtmlInput { font-weight: 500; }
+.scratch-renderer.high-contrast-theme .blocklyText, .scratch-renderer.high-contrast-theme .blocklyEditableField .blocklyDropdownText { fill: rgb(0, 0, 0) !important; }
+.scratch-renderer.high-contrast-theme .blocklyEditableField image:last-child { filter: invert(1); }
+.scratch-renderer.default-theme .blocklyFlyoutButton .blocklyText, .scratch-renderer.high-contrast-theme .blocklyFlyoutButton .blocklyText { fill: var(--colour-textFieldText); }
+.blocklySvg text, .blocklyBlockDragSurface text, .blocklyFlyout text, .blocklyToolboxDiv text { user-select: none; cursor: inherit; }
+.blocklyHidden { display: none; }
+.blocklyFieldDropdown:not(.blocklyHidden) { display: block; }
+.blocklyIconGroup { cursor: default; }
+.blocklyIconGroup:not(:hover), .blocklyIconGroupReadonly { opacity: 0.6; }
+.blocklyIconShape { fill: rgb(0, 0, 255); stroke: rgb(255, 255, 255); stroke-width: 1px; }
+.blocklyIconSymbol { fill: rgb(255, 255, 255); }
+.blocklyMinimalBody { margin: 0px; padding: 0px; }
+.blocklyCommentForeignObject { position: relative; z-index: 0; }
+.blocklyCommentRect { fill: rgb(231, 222, 142); stroke: rgb(188, 169, 3); stroke-width: 1px; }
+.blocklyCommentTarget { fill: transparent; stroke: rgb(188, 169, 3); }
+.blocklyCommentTargetFocused { fill: none; }
+.blocklyCommentHandleTarget { fill: none; }
+.blocklyCommentHandleTargetFocused { fill: transparent; }
+.blocklyFocused > .blocklyCommentRect { fill: rgb(185, 178, 114); stroke: rgb(185, 178, 114); }
+.blocklySelected > .blocklyCommentTarget { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyCommentText::placeholder { font-style: italic; }
+.blocklyCommentTextarea { background-color: rgb(254, 244, 156); border: 0px; outline: 0px; margin: 0px; padding: 3px; resize: none; display: block; overflow: hidden; }
+.blocklyCommentDeleteIcon { cursor: pointer; fill: rgb(0, 0, 0); display: none; }
+.blocklySelected > .blocklyCommentDeleteIcon { display: block; }
+.blocklyDeleteIconShape { fill: rgb(0, 0, 0); stroke: rgb(0, 0, 0); stroke-width: 1px; }
+.blocklyDeleteIconShape.blocklyDeleteIconHighlighted { stroke: rgb(255, 204, 51); }
+.scratchCommentBody { background-color: rgb(254, 244, 156); border-radius: 4px; }
+.scratchCommentRect { fill: rgb(254, 244, 156); }
+.scratchCommentTarget { fill: transparent; }
+.scratchWorkspaceCommentBorder { stroke: rgb(188, 169, 3); stroke-width: 1px; }
+.scratchCommentTargetFocused { fill: none; }
+.scratchCommentTopBar { fill: rgb(0, 0, 0); fill-opacity: 0.1; }
+.scratchCommentText { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; font-weight: 400; }
+.scratchCommentTextarea { background-color: rgb(254, 244, 156); border: 0px; outline: 0px; padding: 0px; resize: none; overflow: hidden; }
+.scratchCommentTextarea::placeholder { color: rgba(0, 0, 0, 0.5); font-style: italic; }
+.scratchCommentResizeSE { cursor: se-resize; fill: transparent; }
+.scratchCommentResizeSW { cursor: sw-resize; fill: transparent; }
+.blocklyHtmlInput { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; height: 100%; margin: 0px; outline: none; box-sizing: border-box; width: 100%; text-align: center; color: var(--colour-textFieldText); font-weight: 500; }
+.blocklyMainBackground { stroke-width: 1; stroke: rgb(198, 198, 198); }
+.blocklyMutatorBackground { fill: rgb(255, 255, 255); stroke: rgb(221, 221, 221); stroke-width: 1; }
+.blocklyFlyoutBackground { fill: var(--colour-flyout); fill-opacity: 0.8; }
+.blocklyMainWorkspaceScrollbar { z-index: 20; }
+.blocklyFlyoutScrollbar { z-index: 30; }
+.blocklyScrollbarHorizontal, .blocklyScrollbarVertical { position: absolute; outline: none; }
+.blocklyScrollbarBackground { opacity: 0; }
+.blocklyScrollbarHandle { fill: var(--colour-scrollbar); }
+.blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyScrollbarHandle:hover { fill: var(--colour-scrollbarHover); }
+.blocklyZoom > image { opacity: 1; }
+.blocklyZoom > image:hover { opacity: 0.75; }
+.blocklyZoom > image:active { opacity: 0.6; }
+.blocklyFlyout .blocklyScrollbarHandle { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyFlyout .blocklyScrollbarHandle:hover { fill: rgb(170, 170, 170); }
+.blocklyInvalidInput { background: rgb(255, 170, 170); }
+.blocklyAngleCircle { stroke-width: 1; }
+.blocklyAngleCenterPoint { stroke: var(--colour-text); stroke-width: 1; fill: var(--colour-text); }
+.blocklyAngleDragHandle { stroke: var(--colour-text); stroke-width: 5; stroke-opacity: 0.25; fill: var(--colour-text); cursor: pointer; }
+.blocklyAngleDragArrow { pointer-events: none; }
+.blocklyAngleMarks { stroke: var(--colour-text); stroke-width: 1; stroke-opacity: 0.5; }
+.blocklyAngleGauge { fill: var(--colour-text); fill-opacity: 0.2; }
+.blocklyAngleLine { stroke: var(--colour-text); stroke-width: 1; stroke-linecap: round; pointer-events: none; }
+.blocklyContextMenu { border-radius: 4px; max-height: 100%; }
+.blocklyDropdownMenu { padding: 0px !important; }
+.blocklyDropDownNumPad { background-color: var(--colour-numPadBackground); }
+.blocklyToolbox { background-color: var(--colour-toolbox); border-right: 1px solid rgb(221, 221, 221); color: var(--colour-toolboxText); overflow: visible auto; position: absolute; font-family: "Helvetica Neue", Helvetica, sans-serif; z-index: 40; -webkit-tap-highlight-color: transparent; padding: 0px; }
+.blocklyToolbox[dir="RTL"] { border-right-width: medium; border-right-style: none; border-right-color: currentcolor; border-left: 1px solid rgb(221, 221, 221); }
+.blocklyTreeRoot { padding: 4px 0px; }
+.blocklyTreeRoot:focus { outline: none; }
+.blocklyToolbox .blocklyToolboxCategory { line-height: 22px; margin: 0px; padding: 0.375rem 0px; white-space: nowrap; cursor: pointer; }
+.blocklyHorizontalTree { float: left; margin: 1px 5px 8px 0px; }
+.blocklyHorizontalTreeRtl { float: right; margin: 1px 0px 8px 5px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategory { margin-left: 0px; }
+.blocklyToolboxCategory:hover { color: var(--colour-toolboxHover); }
+.blocklyTreeSeparator { display: none; }
+.blocklyTreeSeparatorHorizontal { border-right: 1px solid rgb(229, 229, 229); width: 0px; padding: 5px 0px; margin: 0px 5px; }
+.blocklyTreeIcon { background-image: url("https://blockly-demo.appspot.com/static/media/sprites.png"); height: 16px; vertical-align: middle; width: 16px; }
+.blocklyTreeIconClosedLtr { background-position: -32px -1px; }
+.blocklyTreeIconClosedRtl { background-position: 0px -1px; }
+.blocklyTreeIconOpen { background-position: -16px -1px; }
+.blocklyTreeSelected > .blocklyTreeIconClosedLtr { background-position: -32px -17px; }
+.blocklyTreeSelected > .blocklyTreeIconClosedRtl { background-position: 0px -17px; }
+.blocklyTreeSelected > .blocklyTreeIconOpen { background-position: -16px -17px; }
+.blocklyTreeIconNone, .blocklyTreeSelected > .blocklyTreeIconNone { background-position: -48px -1px; }
+.blocklyToolboxCategoryLabel { cursor: default; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.65rem; padding: 0px; vertical-align: middle; width: 60px; text-align: center; text-wrap: wrap; }
+.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: inherit; }
+.blocklyToolboxDelete .blocklyTreeLabel { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxSelected { background-color: var(--colour-toolboxSelected); }
+.blocklyDropDownDiv .goog-slider-horizontal { margin: 8px 8px 20px; height: 22px; width: 150px; position: relative; outline: none; border-radius: 11px; }
+.blocklyDropDownDiv .goog-slider-horizontal .goog-slider-thumb { width: 26px; height: 26px; top: -1px; position: absolute; background-color: white; border-radius: 100%; box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 4px; }
+.scratchEyedropper { background: none; outline: none; border-width: 1px medium medium; border-style: solid none none; border-color: rgb(221, 221, 221) currentcolor currentcolor; border-image: none; width: 100%; text-align: center; padding-top: 5px; cursor: pointer; }
+.scratchColourPicker { width: min-content; }
+.scratchColourPickerLabel { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.65rem; color: var(--colour-toolboxText); margin: 8px; }
+.scratchColourPickerLabelText { font-weight: bold; }
+.scratchColourPickerReadout { margin-left: 10px; }
+.scratchColourSlider { appearance: none; margin: 8px 8px 20px; height: 22px; width: 150px; position: relative; outline: none; border-radius: 11px; }
+.scratchColourSlider::-webkit-slider-thumb { appearance: none; background-color: rgb(255, 255, 255); height: 26px; width: 26px; border-radius: 100%; box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 4px; }
+.scratchMatrixButtonDiv { width: 50%; text-align: center; float: left; }
+.scratchNotePickerKeyLabel { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.75rem; fill: var(--colour-textFieldText); pointer-events: none; }
+.blocklyWidgetDiv .blocklyMenu { background: rgb(255, 255, 255); border-color: rgb(204, 204, 204) rgb(102, 102, 102) rgb(102, 102, 102) rgb(204, 204, 204); border-style: solid; border-width: 1px; cursor: default; font: 13px "Helvetica Neue", Helvetica, sans-serif; margin: 0px; outline: none; padding: 4px 0px; position: absolute; overflow: hidden auto; z-index: 20000; box-sizing: content-box; box-shadow: none; }
+.blocklyWidgetDiv .blocklyMenu:focus { box-shadow: none; }
+.blocklyDropDownDiv .blocklyMenu { cursor: default; font: 13px "Helvetica Neue", Helvetica, sans-serif; outline: none; z-index: 20000; }
+.blocklyDropDownDiv .blocklyMenu .blocklyMenuItem.blocklyMenuItemHighlight { background-color: var(--colour-menuHover); }
+.blocklyWidgetDiv .blocklyMenu .blocklyMenuItem.blocklyMenuItemHighlight { background-color: var(--colour-contextualMenuHover); }
+.blocklyWidgetDiv .blocklyMenu .blocklyMenuItemDisabled.blocklyMenuItem:hover { background: none; }
+.blocklyFlyoutCheckbox { fill: white; stroke: rgb(200, 200, 200); }
+.checked .blocklyFlyoutCheckbox { fill: var(--colour-toolboxHover); stroke: rgba(0, 0, 0, 0.2); }
+.blocklyFlyoutCheckboxPath { fill: transparent; stroke: white; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scratchCategoryMenu { width: 60px; background: var(--colour-toolbox); color: var(--colour-toolboxText); font-size: 0.7rem; user-select: none; }
+.scratchCategoryMenuHorizontal { width: 100%; height: 50px; background: var(--colour-toolbox); color: var(--colour-toolboxText); font-size: 0.7em; user-select: none; }
+.scratchCategoryMenuHorizontal .scratchCategoryMenuRow { float: left; margin: 3px; }
+.scratchCategoryMenuRow { }
+.scratchCategoryMenuItem { padding: 0.375rem 0px; cursor: pointer; text-align: center; }
+.scratchCategoryMenuHorizontal .scratchCategoryMenuItem { padding: 6px 5px; }
+.scratchCategoryMenuItem.categorySelected { background: var(--colour-toolboxSelected); }
+.scratchCategoryItemBubble { width: 1.25rem; height: 1.25rem; border: 1px solid; border-radius: 100%; margin: 0px auto 0.125rem; }
+.scratchCategoryItemIcon { width: 1.25rem; height: 1.25rem; margin: 0px auto 0.125rem; background-size: 100% auto; }
+.scratchCategoryMenuItem:hover { }
+.categoryIconBubble { margin: 0px auto 0.125rem; width: 1.25rem; height: 1.25rem; }
+.blocklyComment { --colour-commentBorder: #bcA903; }
+.blocklyCommentTopbar { height: 32px; --commentBorderColour: #e2db96; }
+.blocklyCommentTopbarBackground { height: 32px; }
+.blocklyFoldoutIcon { width: 32px; height: 32px; transform-origin: 16px 16px; }
+.blocklyComment:not(.blocklyCollapsed) .blocklyCommentHighlight, .blocklySelected .blocklyCommentHighlight, .blocklyCollapsed .blocklyCommentTopbarBackground, .blocklyCollapsed.blocklySelected .blocklyCommentTopbarBackground { stroke: var(--colour-commentBorder); stroke-width: 1px; }
+.blocklyCollapsed.blocklyComment .blocklyFoldoutIcon { transform: rotate(-180deg); }
+.scratch-renderer.default-theme .blocklyComment .blocklyTextarea, .scratch-renderer.high-contrast-theme .blocklyComment .blocklyTextarea { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; --commentFillColour: #fef49c; font-size: 12pt; font-weight: 400; padding: 12px; color: rgb(87, 94, 117); }
+.scratch-renderer.default-theme .blocklyCommentText.blocklyText, .scratch-renderer.high-contrast-theme .blocklyCommentText.blocklyText { font-weight: 400; }
+.blocklyToolboxCategory { height: auto; margin-bottom: 0px; padding: 0.375rem 0px; cursor: pointer; }
+.blocklyToolboxCategory:hover { color: rgb(76, 151, 255); }
+.blocklyDropDownDiv .blocklyMenuItem { font-weight: bold; min-height: 32px; padding: 4px 7em 4px 28px; }
+.scratch-renderer.blocklyDropDownDiv .blocklyMenuItem .blocklyMenuItemContent { color: var(--colour-text); }
+.blocklyToolboxSelected .blocklyTreeLabel { color: var(--colour-toolboxText); }
+.blocklyDeleteIcon { display: block; width: 32px; height: 32px; }
+.blocklyResizeHandle { height: 20px; width: 20px; }
+.scratch-renderer.default-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.default-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath, .scratch-renderer.high-contrast-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.high-contrast-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath { stroke: revert-layer; stroke-width: 1; }
+.blocklyInsertionMarker > g:not(:last-child) { visibility: hidden; }
+.blocklyBlockDragSurface, .blocklyAnimationLayer { width: 100%; height: 100%; }
+.blocklyBlockDragSurface * { pointer-events: none; }
+.blocklyFieldGridContainer { padding: 7px; overflow: auto; }
+.blocklyFieldGrid { display: grid; gap: 7px; grid-template-columns: repeat(var(--grid-columns), min-content); }
+.blocklyFieldGrid .blocklyFieldGridItem { border: 1px solid rgba(1, 1, 1, 0.5); border-radius: 4px; color: white; min-width: auto; background: none; white-space: nowrap; cursor: pointer; padding: 6px 15px; }
+.blocklyFieldGrid .blocklyFieldGridRow { display: contents; }
+.blocklyFieldGrid .blocklyFieldGridItem.blocklyFieldGridItemSelected { background-color: rgba(1, 1, 1, 0.25); }
+.blocklyFieldGrid .blocklyFieldGridItem:focus { box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 4px; outline: none; }
+.blocklyFieldColour .blocklyFieldGridItemSelected, .blocklyFieldGridItemSelected:hover { outline: rgb(51, 51, 51) solid 1px; position: relative; border-color: rgb(238, 238, 238) !important; }
+.blocklyColourSwatch { width: 20px; height: 20px; }
+.blocklyGridContainer { padding: 0px; }
+.blocklyFieldColour .blocklyFieldGrid { gap: 4px 0px; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyGridItem { border-radius: 0px; padding: 0px; border: 0.5px solid rgb(136, 136, 136); cursor: pointer; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyFieldGridItem { border: 0.5px solid rgb(136, 136, 136); padding: 0px; margin: 0px; border-radius: 0px; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyFieldGridItem:focus { border-color: rgb(238, 238, 238); box-shadow: rgba(0, 0, 0, 0.3) 2px 2px 7px 2px; position: relative; border-radius: 0px; outline: none; }
+.categoryBubble { margin: 0px auto 0.125rem; border-radius: 100%; border: 1px solid; width: 1.25rem; height: 1.25rem; }
+.blocklyToolboxCategory { height: initial; padding: 3px 0px; }
+.blocklyTreeRowContentContainer { display: flex; flex-direction: column; }
+.blocklyToolboxCategoryLabel { margin: auto; }
+.blocklyToolboxCategoryLabel { text-align: center; }</style>
+</head>
+<body>
+<nav class="site-nav"><a href="index.html" aria-current="page">Overview</a><a href="function.html">Functions</a><a href="dictionary.html">Dictionary</a><a href="gamepad.html">Gamepad</a><a href="ai.html">AI</a></nav>
+<main>
+<h1 id="extra-block-packs-for-scratch">Extra block packs for
+Scratch</h1>
+<p>This Scratch comes with <strong>four extra block packs</strong> that
+add new blocks to the block palette. They are made for young makers and
+for the teachers who guide them.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pack</th>
+<th>What it helps you do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="function.html">Functions, Classes and Objects,
+Modules</a></td>
+<td>Make your own blocks, group things together, and save building
+blocks to use again</td>
+</tr>
+<tr class="even">
+<td><a href="dictionary.html">Dictionary</a></td>
+<td>Keep a little table of named facts inside a sprite, like
+<code>hp</code> or <code>score</code></td>
+</tr>
+<tr class="odd">
+<td><a href="gamepad.html">Gamepad</a></td>
+<td>Play with a game controller: buttons and sticks</td>
+</tr>
+<tr class="even">
+<td><a href="ai.html">AI</a></td>
+<td>Ask a language model a question and use the answer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-find-the-new-blocks">How to find the new blocks</h2>
+<p>Open any sprite, then look at the block palette on the left. The
+extra packs have <strong>their own coloured categories</strong>:</p>
+<ul>
+<li><strong>Functions</strong> — brick red</li>
+<li><strong>Classes</strong> — blue</li>
+<li><strong>Modules</strong> — green</li>
+<li><strong>Dictionary</strong> — teal</li>
+<li><strong>Gamepad</strong> — violet</li>
+<li><strong>AI</strong> — dark blue</li>
+</ul>
+<p>Click a category to open it, then drag a block onto the workspace,
+just like any other block.</p>
+<blockquote>
+<p>These blocks are extras. They are <strong>not</strong> on
+scratch.mit.edu — they live in this desktop Scratch only. A project that
+uses them opens here; on the Scratch website the extra blocks will not
+show up.</p>
+</blockquote>
+<h2 id="a-good-first-step">A good first step</h2>
+<p>Pick the Dictionary pack: it has the fewest blocks. Make a dictionary
+called <code>player</code>, set the key <code>hp</code> to
+<code>100</code>, then say <code>value of hp in player</code>. Ten
+minutes, done.</p>
+
+<footer>Extra block packs guide. The blocks are drawn with Scratch's own block renderer, the same one the editor uses.</footer>
+</main>
+</body>
+</html>

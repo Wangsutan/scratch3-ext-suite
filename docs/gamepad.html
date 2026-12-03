@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gamepad — Scratch extras</title>
+<style>.site-nav{display:flex;gap:4px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e4e8;position:sticky;top:0;z-index:5}
+.site-nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:#3b3f48;font-size:14px}
+.site-nav a:hover{background:#eef0f4}
+.site-nav a[aria-current=page]{background:#22242a;color:#fff}
+body{margin:0;background:#f6f7f9;color:#22242a;font:16px/1.65 system-ui,'Segoe UI',Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:26px 22px 90px}
+h1{font-size:1.75em;line-height:1.25;margin:.2em 0 .6em;border-bottom:1px solid #e3e4e8;padding-bottom:.35em}
+h2{font-size:1.3em;margin:1.6em 0 .5em}
+h3{font-size:1.1em;margin:1.3em 0 .4em;color:#3b3f48}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0 1em;padding-left:1.4em}
+table{border-collapse:collapse;margin:.8em 0;width:100%}
+th,td{border:1px solid #dfe1e6;padding:7px 11px;text-align:left;vertical-align:top}
+th{background:#eef0f4}
+blockquote{margin:.9em 0;padding:8px 14px;border-left:3px solid #b8bdc7;background:#fff;color:#4a4f5a;border-radius:0 6px 6px 0}
+code{background:#eef0f4;border-radius:4px;padding:0 .35em;font-size:.92em}
+a{color:#0b57d0}
+.blockcard{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start;margin:10px 0;padding:10px 14px;border:1px solid #e3e4e8;border-radius:10px;background:#fff}
+.blockcard figure{margin:0;flex:0 0 auto}
+.blockcard p{margin:0;flex:1 1 260px;padding-top:6px;font-size:.95em;color:#33363d}
+.scene{margin:0;min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.scene .scratch-renderer{width:max-content}
+.scene svg{display:block;max-width:none;height:auto}
+.scene::-webkit-scrollbar{height:8px}
+.scene::-webkit-scrollbar-thumb{background:#c9cdd4;border-radius:4px}
+.blockcard figure.scene{flex:0 1 auto;min-width:0}
+@media (max-width:700px){.blockcard{flex-direction:column;align-items:stretch}.blockcard p{flex-basis:auto;width:100%;padding-top:0}}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid #e3e4e8;font-size:.85em;color:#6b707b}
+@media print{.site-nav{display:none}body{background:#fff}main{max-width:none}.blockcard{break-inside:avoid}}
+</style>
+<style>.scratch-renderer.classic-theme .blocklyText, .scratch-renderer.classic-theme .blocklyFlyoutLabelText { font: bold 12pt "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; }
+.scratch-renderer.classic-theme .blocklyTextInputBubble textarea { font-weight: normal; }
+.scratch-renderer.classic-theme .blocklyText { fill: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyNonEditableField > rect:not(.blocklyDropdownRect), .scratch-renderer.classic-theme .blocklyEditableField > rect:not(.blocklyDropdownRect) { fill: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyNonEditableField > text, .scratch-renderer.classic-theme .blocklyEditableField > text, .scratch-renderer.classic-theme .blocklyNonEditableField > g > text, .scratch-renderer.classic-theme .blocklyEditableField > g > text { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyFlyoutLabelText { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyText.blocklyBubbleText { fill: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.classic-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath { stroke: rgb(255, 255, 255); stroke-width: 2; }
+.scratch-renderer.classic-theme .blocklyHtmlInput { font-family: "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; font-weight: bold; color: rgb(87, 94, 117); }
+.scratch-renderer.classic-theme .blocklyDropdownText { fill: rgb(255, 255, 255) !important; }
+.scratch-renderer.classic-theme.blocklyWidgetDiv .blocklyMenuItem, .scratch-renderer.classic-theme.blocklyDropDownDiv .blocklyMenuItem { font-family: "Helvetica Neue", "Segoe UI", Helvetica, sans-serif; }
+.scratch-renderer.classic-theme.blocklyDropDownDiv .blocklyMenuItemContent { color: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyHighlightedConnectionPath { stroke: rgb(255, 255, 255); }
+.scratch-renderer.classic-theme .blocklyDisabledPattern > .blocklyOutlinePath { fill: var(--blocklyDisabledPattern); }
+.scratch-renderer.classic-theme .blocklyInsertionMarker > .blocklyPath { fill-opacity: 0.2; stroke: none; }
+.scratch-renderer.classic-theme .blocklySelected > .blocklyPath.blocklyPathSelected { fill: none; filter: var(--blocklySelectedGlowFilter); }
+.scratch-renderer.classic-theme .blocklyReplaceable > .blocklyPath { filter: var(--blocklyReplacementGlowFilter); }
+.blocklySvg { background-color: rgb(255, 255, 255); outline: none; overflow: hidden; position: absolute; display: block; }
+.blocklyWidgetDiv { display: none; position: absolute; z-index: 99999; }
+.injectionDiv { height: 100%; position: relative; overflow: hidden; touch-action: none; user-select: none; }
+.blocklyBlockCanvas.blocklyCanvasTransitioning, .blocklyBubbleCanvas.blocklyCanvasTransitioning { transition: transform 0.5s; }
+.blocklyEmboss { filter: var(--blocklyEmbossFilter); }
+.blocklyTooltipDiv { background-color: rgb(255, 255, 199); border: 1px solid rgb(221, 221, 204); box-shadow: rgba(0, 0, 0, 0.15) 4px 4px 20px 1px; color: rgb(0, 0, 0); display: none; font: 9pt sans-serif; opacity: 0.9; padding: 2px; position: absolute; z-index: 100000; }
+.blocklyDropDownDiv { position: absolute; left: 0px; top: 0px; z-index: 1000; display: none; border: 1px solid rgb(218, 220, 224); background-color: rgb(255, 255, 255); border-radius: 2px; padding: 4px; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 3px 1px; }
+.blocklyDropDownDiv:focus { box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 6px 1px; }
+.blocklyDropDownContent { max-height: 300px; }
+.blocklyDropDownArrow { position: absolute; left: 0px; top: 0px; width: 16px; height: 16px; z-index: -1; background-color: inherit; border-top-width: 1px; border-top-style: solid; border-left-width: 1px; border-left-style: solid; border-top-left-radius: 4px; border-color: inherit; }
+.blocklyHighlighted > .blocklyPath { filter: var(--blocklyEmbossFilter); }
+.blocklyHighlightedConnectionPath { fill: none; stroke: rgb(255, 204, 51); stroke-width: 4px; }
+.blocklyPathLight { fill: none; stroke-linecap: round; stroke-width: 1; }
+.blocklySelected > .blocklyPathLight { display: none; }
+.blocklyDraggable { cursor: -webkit-grab; }
+.blocklyDragging { cursor: -webkit-grabbing; pointer-events: auto; }
+.blocklyDraggable:active { cursor: -webkit-grabbing; }
+.blocklyDragging.blocklyDraggingDelete, .blocklyDragging.blocklyDraggingDelete .blocklyField { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyDragging > .blocklyPath, .blocklyDragging > .blocklyPathLight { fill-opacity: 0.8; stroke-opacity: 0.8; }
+.blocklyDragging > .blocklyPathDark { display: none; }
+.blocklyDisabledPattern > .blocklyPath { fill: var(--blocklyDisabledPattern); fill-opacity: 0.5; stroke-opacity: 0.5; }
+.blocklyDisabled > .blocklyPathLight, .blocklyDisabled > .blocklyPathDark { display: none; }
+.blocklyInsertionMarker > .blocklyPath, .blocklyInsertionMarker > .blocklyPathLight, .blocklyInsertionMarker > .blocklyPathDark { fill-opacity: 0.2; stroke: none; }
+.blocklyNonEditableField > text { pointer-events: none; }
+.blocklyFlyout { position: absolute; z-index: 20; }
+.blocklyText text { cursor: default; }
+.blocklySvg text { user-select: none; cursor: inherit; }
+.blocklyIconGroup { cursor: default; }
+.blocklyIconGroup:not(:hover):not(:focus), .blocklyIconGroupReadonly { opacity: 0.6; }
+.blocklyIconShape { fill: rgb(0, 0, 255); stroke: rgb(255, 255, 255); stroke-width: 1px; }
+.blocklyIconSymbol { fill: rgb(255, 255, 255); }
+.blocklyMinimalBody { margin: 0px; padding: 0px; height: 100%; }
+.blocklyHtmlInput { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 4px; height: 100%; margin: 0px; outline: none; padding: 0px; width: 100%; text-align: center; display: block; box-sizing: border-box; }
+input.blocklyHtmlInput[type="number"]::-webkit-inner-spin-button, input.blocklyHtmlInput[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0px; }
+input[type="number"] { }
+.blocklyMainBackground { stroke-width: 1; stroke: rgb(198, 198, 198); }
+.blocklyMutatorBackground { fill: rgb(255, 255, 255); stroke: rgb(221, 221, 221); stroke-width: 1; }
+.blocklyFlyoutBackground { fill: rgb(221, 221, 221); fill-opacity: 0.8; }
+.blocklyMainWorkspaceScrollbar { z-index: 20; }
+.blocklyFlyoutScrollbar { z-index: 30; }
+.blocklyScrollbarHorizontal, .blocklyScrollbarVertical { position: absolute; outline: none; }
+.blocklyScrollbarBackground { opacity: 0; pointer-events: none; }
+.blocklyScrollbarHandle { fill: rgb(204, 204, 204); }
+.blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyScrollbarHandle:hover { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarHandle { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyFlyout .blocklyScrollbarHandle:hover { fill: rgb(170, 170, 170); }
+.blocklyInvalidInput { background: rgb(255, 170, 170); }
+.blocklyVerticalMarker { stroke-width: 3px; fill: rgba(255, 255, 255, 0.5); pointer-events: none; }
+.blocklyComputeCanvas { position: absolute; width: 0px; height: 0px; }
+.blocklyNoPointerEvents { pointer-events: none; }
+.blocklyContextMenu { border-radius: 4px; max-height: 100%; }
+.blocklyDropdownMenu { border-radius: 2px; padding: 0px !important; }
+.blocklyDropdownMenu .blocklyMenuItem { padding-left: 28px; }
+.blocklyDropdownMenu .blocklyMenuItemRtl { padding-left: 5px; padding-right: 28px; }
+.blocklyWidgetDiv .blocklyMenu { user-select: none; background: rgb(255, 255, 255); border: 1px solid transparent; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 3px 1px; font: 13px Arial, sans-serif; margin: 0px; outline: none; padding: 4px 0px; position: absolute; overflow: hidden auto; max-height: 100%; z-index: 20000; }
+.blocklyWidgetDiv .blocklyMenu:focus { box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 6px 1px; }
+.blocklyDropDownDiv .blocklyMenu { user-select: none; background: inherit; border: inherit; font: 13px "Helvetica Neue", Helvetica, sans-serif; outline: none; overflow: hidden auto; max-height: 100%; z-index: 20000; }
+.blocklyMenuItem { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(0, 0, 0); cursor: pointer; list-style: none; margin: 0px; min-width: 7em; padding: 6px 15px; white-space: nowrap; }
+.blocklyMenuItemDisabled { color: rgb(204, 204, 204); cursor: inherit; }
+.blocklyMenuItemHighlight { background-color: rgba(0, 0, 0, 0.1); }
+.blocklyMenuItemSelected .blocklyMenuItemCheckbox { background: url("https://blockly-demo.appspot.com/static/media/sprites.png") -48px -16px no-repeat; float: left; margin-left: -24px; width: 16px; height: 16px; position: static; display: block; }
+.blocklyMenuItemRtl .blocklyMenuItemCheckbox { float: right; margin-right: -24px; }
+.blocklyMenuSeparator { background-color: rgb(204, 204, 204); height: 1px; border: 0px; margin-left: 4px; margin-right: 4px; }
+.blocklyBlockDragSurface, .blocklyAnimationLayer { position: absolute; inset: 0px; z-index: 80; pointer-events: none; overflow: visible !important; }
+.blocklyField { cursor: default; }
+.blocklyInputField { cursor: text; }
+.blocklyDragging .blocklyField, .blocklyDragging .blocklyIconGroup { cursor: grabbing; }
+.blocklyActiveFocus:is(.blocklyFlyout, .blocklyWorkspace, .blocklyField, .blocklyPath, .blocklyHighlightedConnectionPath, .blocklyComment, .blocklyBubble, .blocklyIconGroup, .blocklyTextarea) { outline: none; }
+.blocklyZoom > image, .blocklyZoom > svg > image { opacity: 0.4; }
+.blocklyZoom > image:hover, .blocklyZoom > svg > image:hover { opacity: 0.6; }
+.blocklyZoom > image:active, .blocklyZoom > svg > image:active { opacity: 0.8; }
+.blocklyToast { font-size: 1.2rem; position: absolute; bottom: -10rem; right: 2rem; padding: 1rem; color: black; background-color: white; border: 2px solid black; border-radius: 0.4rem; z-index: 999; display: flex; align-items: center; gap: 0.8rem; line-height: 1.5; transition: bottom 0.3s ease-out; }
+.blocklyToast .blocklyToastMessage { }
+.blocklyToast .blocklyToastCloseButton { margin: 0px; padding: 0.2rem; background-color: transparent; color: black; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; cursor: pointer; }
+.injectionDiv { --commentFillColour: #FFFCC7; --commentBorderColour: #F2E49B; }
+.blocklyComment .blocklyTextarea { background-color: var(--commentFillColour); border: 1px solid var(--commentBorderColour); box-sizing: border-box; display: block; outline: 0px; padding: 5px; resize: none; width: 100%; height: 100%; }
+.blocklyReadonly.blocklyComment .blocklyTextarea { cursor: inherit; }
+.blocklyDeleteIcon { width: 20px; height: 20px; display: none; cursor: pointer; }
+.blocklyFoldoutIcon { width: 20px; height: 20px; transform-origin: 12px 12px; cursor: pointer; }
+.blocklyResizeHandle { width: 12px; height: 12px; cursor: se-resize; }
+.blocklyReadonly.blocklyComment .blocklyResizeHandle { cursor: inherit; }
+.blocklyCommentTopbarBackground { fill: var(--commentBorderColour); height: 24px; }
+.blocklyComment .blocklyCommentPreview.blocklyText { fill: rgb(0, 0, 0); dominant-baseline: middle; visibility: hidden; }
+.blocklyCollapsed.blocklyComment .blocklyCommentPreview { visibility: visible; }
+.blocklyCollapsed.blocklyComment .blocklyCommentForeignObject, .blocklyCollapsed.blocklyComment .blocklyResizeHandle { display: none; }
+.blocklyCollapsed.blocklyComment .blocklyFoldoutIcon { transform: rotate(-90deg); }
+.blocklyRTL .blocklyCommentTopbar { transform: scale(-1, 1); }
+.blocklyRTL .blocklyCommentForeignObject { direction: rtl; }
+.blocklyRTL .blocklyCommentPreview { transform: scale(-1, 1); direction: rtl; }
+.blocklyRTL .blocklyResizeHandle { transform: scale(-1, 1); cursor: sw-resize; }
+.blocklyCommentHighlight { fill: none; }
+.blocklyCommentText.blocklyActiveFocus { border-color: rgb(255, 204, 51); border-width: 2px; }
+.blocklySelected .blocklyCommentHighlight { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyCollapsed.blocklySelected .blocklyCommentHighlight { stroke: none; }
+.blocklyCollapsed.blocklySelected .blocklyCommentTopbarBackground { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyTextInputBubble .blocklyTextarea { background-color: var(--commentFillColour); border: 0px; box-sizing: border-box; display: block; outline: 0px; padding: 5px; resize: none; width: 100%; height: 100%; }
+.blocklyFlyoutButton { fill: rgb(136, 136, 136); cursor: default; }
+.blocklyFlyoutButtonShadow { fill: rgb(102, 102, 102); }
+@media (hover: hover) {
+  .blocklyFlyoutButton:hover { fill: rgb(170, 170, 170); }
+}
+.blocklyFlyoutButton:active { fill: rgb(170, 170, 170); }
+.blocklyFlyoutLabel { cursor: default; }
+.blocklyFlyoutLabelBackground { opacity: 0; }
+.blocklyToolboxCategory:not(.blocklyToolboxSelected):hover { background-color: rgba(255, 255, 255, 0.2); }
+.blocklyToolbox[layout="h"] .blocklyToolboxCategoryContainer { margin: 1px 5px 1px 0px; }
+.blocklyToolbox[dir="RTL"][layout="h"] .blocklyToolboxCategoryContainer { margin: 1px 0px 1px 5px; }
+.blocklyToolboxCategory { height: 22px; line-height: 22px; margin-bottom: 3px; padding-right: 8px; white-space: nowrap; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategory { margin-left: 8px; padding-right: 0px; }
+.blocklyToolboxCategoryIcon { background-image: url("https://blockly-demo.appspot.com/static/media/sprites.png"); height: 16px; vertical-align: middle; visibility: hidden; width: 16px; }
+.blocklyToolboxCategoryIconClosed { background-position: -32px -1px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategoryIconClosed { background-position: 0px -1px; }
+.blocklyToolboxSelected > .blocklyToolboxCategoryIconClosed { background-position: -32px -17px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxSelected > .blocklyToolboxCategoryIconClosed { background-position: 0px -17px; }
+.blocklyToolboxCategoryIconOpen { background-position: -16px -1px; }
+.blocklyToolboxSelected > .blocklyToolboxCategoryIconOpen { background-position: -16px -17px; }
+.blocklyToolboxCategoryLabel { cursor: default; font: 16px sans-serif; padding: 0px 3px; vertical-align: middle; }
+.blocklyToolboxDelete .blocklyToolboxCategoryLabel { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: rgb(255, 255, 255); }
+.blocklyTreeSeparator { border-bottom: 1px solid rgb(229, 229, 229); height: 0px; margin: 5px 0px; }
+.blocklyToolbox[layout="h"] .blocklyTreeSeparator { border-right: 1px solid rgb(229, 229, 229); border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; height: auto; margin: 0px 5px; padding: 5px 0px; width: 0px; }
+.blocklyToolboxDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxGrab { cursor: -webkit-grabbing; }
+.blocklyToolbox { box-sizing: border-box; user-select: none; background-color: rgb(221, 221, 221); overflow: visible auto; padding: 4px 0px; position: absolute; z-index: 70; -webkit-tap-highlight-color: transparent; }
+.blocklyToolboxCategoryGroup { display: flex; flex-flow: column wrap; }
+.blocklyToolboxCategoryGroup:focus { outline: none; }
+:root { --colour-text: #FFFFFF; --colour-workspace: #F9F9F9; --colour-toolboxHover: #4C97FF; --colour-toolboxSelected: #e9eef2; --colour-toolboxText: #575E75; --colour-toolbox: #FFFFFF; --colour-flyout: #F9F9F9; --colour-scrollbar: #CECDCE; --colour-scrollbarHover: #CECDCE; --colour-textField: #FFFFFF; --colour-textFieldText: #575E75; --colour-insertionMarker: #000000; --colour-stackGlow: #FFF200; --colour-replacementGlow: #FFFFFF; --colour-colourPickerStroke: #FFFFFF; --colour-fieldShadow: rgba(0,0,0,0.1); --colour-dropDownShadow: rgba(0, 0, 0, .3); --colour-numPadBackground: #547AB2; --colour-numPadBorder: #435F91; --colour-numPadActiveBackground: #435F91; --colour-numPadText: white; --colour-valueReportBackground: #FFFFFF; --colour-valueReportBorder: #AAAAAA; --colour-contextualMenuHover: rgba(77, 151, 255, .25); --colour-menuHover: rgba(0, 0, 0, .2); }
+.blocklySvg { background-color: var(--colour-workspace); outline: none; overflow: hidden; position: absolute; display: block; }
+.blocklyRelativeWrapper { position: relative; width: 100%; height: 100%; }
+.blocklyWidgetDiv { display: none; position: absolute; z-index: 99999; }
+.injectionDiv { height: 100%; position: relative; overflow: hidden; touch-action: none; }
+.injectionDiv.boundless { overflow: visible; }
+.blocklyNonSelectable { user-select: none; }
+.blocklyBlockCanvas.blocklyCanvasTransitioning, .blocklyBubbleCanvas.blocklyCanvasTransitioning { transition: none; }
+.blocklyWidgetDiv.fieldTextInput { overflow: hidden; border: 1px solid; box-sizing: border-box; transform-origin: 0px 0px; }
+.blocklyWidgetDiv.fieldTextInput.removableTextInput { overflow: visible; }
+.blocklyTextDropDownArrow { position: absolute; }
+.blocklyTextRemoveIcon { position: absolute; width: 24px; height: 24px; top: -40px; left: 50%; margin-left: -12px; cursor: pointer; }
+.blocklyWsDragSurface { display: none; position: absolute; top: 0px; left: 0px; }
+.blocklyWsDragSurface.blocklyOverflowVisible { overflow: visible; }
+.blocklyTooltipDiv { background-color: rgb(255, 255, 199); border: 1px solid rgb(221, 221, 204); box-shadow: rgba(0, 0, 0, 0.15) 4px 4px 20px 1px; color: rgb(0, 0, 0); display: none; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 9pt; opacity: 0.9; padding: 2px; position: absolute; z-index: 100000; }
+.blocklyDropDownDiv { position: fixed; left: 0px; top: 0px; z-index: 1000; display: none; border: 1px solid; border-radius: 4px; box-shadow: 0px 0px 8px 1px var(--colour-dropDownShadow); padding: 4px; user-select: none; min-height: 15px; }
+.blocklyDropDownContent { max-height: 300px; }
+.blocklyDropDownArrow { position: absolute; left: 0px; top: 0px; width: 16px; height: 16px; z-index: -1; background-color: inherit; border-color: inherit; }
+.blocklyDropDownButton { display: inline-block; float: left; padding: 0px; margin: 4px; border-radius: 4px; outline: none; border: 1px solid; transition: box-shadow 0.1s; cursor: pointer; }
+.blocklyDropDownButtonHover { box-shadow: 0px 0px 0px 4px var(--colour-fieldShadow); }
+.blocklyDropDownButton:active { box-shadow: 0px 0px 0px 6px var(--colour-fieldShadow); }
+.blocklyDropDownButton > img { width: 80%; height: 80%; margin-top: 5%; }
+.blocklyDropDownPlaceholder { display: inline-block; float: left; padding: 0px; margin: 4px; }
+.blocklyNumPadButton { display: inline-block; float: left; padding: 0px; width: 48px; height: 48px; margin: 4px; border-radius: 4px; background: var(--colour-numPadBackground); color: var(--colour-numPadText); outline: none; border: 1px solid var(--colour-numPadBorder); cursor: pointer; font-weight: 600; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.blocklyNumPadButton > img { margin-top: 10%; width: 80%; height: 80%; }
+.blocklyNumPadButton:active { background: var(--colour-numPadActiveBackground); -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.arrowTop { border-top-width: 1px; border-top-style: solid; border-left-width: 1px; border-left-style: solid; border-top-left-radius: 4px; border-color: inherit; }
+.arrowBottom { border-bottom-width: 1px; border-bottom-style: solid; border-right-width: 1px; border-right-style: solid; border-bottom-right-radius: 4px; border-color: inherit; }
+.valueReportBox { min-width: 50px; max-width: 300px; max-height: 200px; overflow: auto; overflow-wrap: break-word; text-align: center; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.8em; color: var(--colour-textFieldText); }
+.blocklyResizeSE { cursor: se-resize; fill: rgb(170, 170, 170); }
+.blocklyResizeSW { cursor: sw-resize; fill: rgb(170, 170, 170); }
+.blocklyResizeLine { stroke: rgb(136, 136, 136); stroke-width: 1; }
+.blocklyHighlightedConnectionPath { fill: none; stroke: rgb(255, 204, 51); stroke-width: 4px; }
+.blocklyPath { stroke-width: 1px; }
+.blocklySelected > .blocklyPath { }
+.blocklySelected > .blocklyPathLight { display: none; }
+.blocklyDraggable { cursor: -webkit-grab; }
+.blocklyDragging { cursor: -webkit-grabbing; }
+:not(.blocklyDragging) > .blocklyDragging { filter: drop-shadow(rgba(0, 0, 0, 0.6) 0px 0px 6px); }
+.blocklyDraggable:active { cursor: -webkit-grabbing; }
+.blocklyBlockDragSurface .blocklyDraggable { cursor: -webkit-grabbing; }
+.blocklyDragging.blocklyDraggingDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyDragging.blocklyDraggingMouseThrough { pointer-events: none; }
+.blocklyToolboxDelete { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxGrab { cursor: -webkit-grabbing; }
+.blocklyDragging > .blocklyPath, .blocklyDragging > .blocklyPathLight { fill-opacity: 1; stroke-opacity: 1; }
+.blocklyDragging > .blocklyPath { }
+.blocklyDisabled > .blocklyPath { fill-opacity: 0.5; stroke-opacity: 0.5; }
+.blocklyInsertionMarker > .blocklyPath { stroke: none; }
+.blocklyText { fill: var(--colour-text); font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; font-weight: 500; }
+.blocklyTextTruncated { font-size: 11pt; }
+.blocklyNonEditableText > text { pointer-events: none; }
+.blocklyNonEditableText > text, .blocklyEditableText > text { fill: var(--colour-textFieldText); }
+.blocklyEditableText > .blocklyEditableLabel { fill: rgb(255, 255, 255); }
+.blocklyDropdownText { }
+.blocklyBubbleText { fill: var(--colour-textFieldText); }
+.blocklyFlyout { position: absolute; z-index: 20; }
+.blocklyFlyoutButton { fill: none; pointer-events: all; }
+.blocklyFlyoutButtonBackground { stroke: rgb(198, 198, 198); }
+.blocklyFlyoutButtonShadow { fill: transparent; }
+.blocklyFlyoutButton:hover { fill: white; cursor: pointer; }
+.blocklyFlyoutLabel { cursor: default; }
+.blocklyFlyoutLabelBackground { opacity: 0; }
+.blocklyTouchTargetBackground { fill: transparent; cursor: pointer; }
+.scratch-renderer.default-theme .blocklyFlyoutLabelText, .scratch-renderer.high-contrast-theme .blocklyFlyoutLabelText { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 14pt; fill: rgb(87, 94, 117); font-weight: bold; }
+.scratch-renderer.default-theme .blocklyText, .scratch-renderer.default-theme .blocklyHtmlInput, .scratch-renderer.high-contrast-theme .blocklyText, .scratch-renderer.high-contrast-theme .blocklyHtmlInput { font-weight: 500; }
+.scratch-renderer.high-contrast-theme .blocklyText, .scratch-renderer.high-contrast-theme .blocklyEditableField .blocklyDropdownText { fill: rgb(0, 0, 0) !important; }
+.scratch-renderer.high-contrast-theme .blocklyEditableField image:last-child { filter: invert(1); }
+.scratch-renderer.default-theme .blocklyFlyoutButton .blocklyText, .scratch-renderer.high-contrast-theme .blocklyFlyoutButton .blocklyText { fill: var(--colour-textFieldText); }
+.blocklySvg text, .blocklyBlockDragSurface text, .blocklyFlyout text, .blocklyToolboxDiv text { user-select: none; cursor: inherit; }
+.blocklyHidden { display: none; }
+.blocklyFieldDropdown:not(.blocklyHidden) { display: block; }
+.blocklyIconGroup { cursor: default; }
+.blocklyIconGroup:not(:hover), .blocklyIconGroupReadonly { opacity: 0.6; }
+.blocklyIconShape { fill: rgb(0, 0, 255); stroke: rgb(255, 255, 255); stroke-width: 1px; }
+.blocklyIconSymbol { fill: rgb(255, 255, 255); }
+.blocklyMinimalBody { margin: 0px; padding: 0px; }
+.blocklyCommentForeignObject { position: relative; z-index: 0; }
+.blocklyCommentRect { fill: rgb(231, 222, 142); stroke: rgb(188, 169, 3); stroke-width: 1px; }
+.blocklyCommentTarget { fill: transparent; stroke: rgb(188, 169, 3); }
+.blocklyCommentTargetFocused { fill: none; }
+.blocklyCommentHandleTarget { fill: none; }
+.blocklyCommentHandleTargetFocused { fill: transparent; }
+.blocklyFocused > .blocklyCommentRect { fill: rgb(185, 178, 114); stroke: rgb(185, 178, 114); }
+.blocklySelected > .blocklyCommentTarget { stroke: rgb(255, 204, 51); stroke-width: 3px; }
+.blocklyCommentText::placeholder { font-style: italic; }
+.blocklyCommentTextarea { background-color: rgb(254, 244, 156); border: 0px; outline: 0px; margin: 0px; padding: 3px; resize: none; display: block; overflow: hidden; }
+.blocklyCommentDeleteIcon { cursor: pointer; fill: rgb(0, 0, 0); display: none; }
+.blocklySelected > .blocklyCommentDeleteIcon { display: block; }
+.blocklyDeleteIconShape { fill: rgb(0, 0, 0); stroke: rgb(0, 0, 0); stroke-width: 1px; }
+.blocklyDeleteIconShape.blocklyDeleteIconHighlighted { stroke: rgb(255, 204, 51); }
+.scratchCommentBody { background-color: rgb(254, 244, 156); border-radius: 4px; }
+.scratchCommentRect { fill: rgb(254, 244, 156); }
+.scratchCommentTarget { fill: transparent; }
+.scratchWorkspaceCommentBorder { stroke: rgb(188, 169, 3); stroke-width: 1px; }
+.scratchCommentTargetFocused { fill: none; }
+.scratchCommentTopBar { fill: rgb(0, 0, 0); fill-opacity: 0.1; }
+.scratchCommentText { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; font-weight: 400; }
+.scratchCommentTextarea { background-color: rgb(254, 244, 156); border: 0px; outline: 0px; padding: 0px; resize: none; overflow: hidden; }
+.scratchCommentTextarea::placeholder { color: rgba(0, 0, 0, 0.5); font-style: italic; }
+.scratchCommentResizeSE { cursor: se-resize; fill: transparent; }
+.scratchCommentResizeSW { cursor: sw-resize; fill: transparent; }
+.blocklyHtmlInput { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 12pt; height: 100%; margin: 0px; outline: none; box-sizing: border-box; width: 100%; text-align: center; color: var(--colour-textFieldText); font-weight: 500; }
+.blocklyMainBackground { stroke-width: 1; stroke: rgb(198, 198, 198); }
+.blocklyMutatorBackground { fill: rgb(255, 255, 255); stroke: rgb(221, 221, 221); stroke-width: 1; }
+.blocklyFlyoutBackground { fill: var(--colour-flyout); fill-opacity: 0.8; }
+.blocklyMainWorkspaceScrollbar { z-index: 20; }
+.blocklyFlyoutScrollbar { z-index: 30; }
+.blocklyScrollbarHorizontal, .blocklyScrollbarVertical { position: absolute; outline: none; }
+.blocklyScrollbarBackground { opacity: 0; }
+.blocklyScrollbarHandle { fill: var(--colour-scrollbar); }
+.blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyScrollbarHandle:hover { fill: var(--colour-scrollbarHover); }
+.blocklyZoom > image { opacity: 1; }
+.blocklyZoom > image:hover { opacity: 0.75; }
+.blocklyZoom > image:active { opacity: 0.6; }
+.blocklyFlyout .blocklyScrollbarHandle { fill: rgb(187, 187, 187); }
+.blocklyFlyout .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle, .blocklyFlyout .blocklyScrollbarHandle:hover { fill: rgb(170, 170, 170); }
+.blocklyInvalidInput { background: rgb(255, 170, 170); }
+.blocklyAngleCircle { stroke-width: 1; }
+.blocklyAngleCenterPoint { stroke: var(--colour-text); stroke-width: 1; fill: var(--colour-text); }
+.blocklyAngleDragHandle { stroke: var(--colour-text); stroke-width: 5; stroke-opacity: 0.25; fill: var(--colour-text); cursor: pointer; }
+.blocklyAngleDragArrow { pointer-events: none; }
+.blocklyAngleMarks { stroke: var(--colour-text); stroke-width: 1; stroke-opacity: 0.5; }
+.blocklyAngleGauge { fill: var(--colour-text); fill-opacity: 0.2; }
+.blocklyAngleLine { stroke: var(--colour-text); stroke-width: 1; stroke-linecap: round; pointer-events: none; }
+.blocklyContextMenu { border-radius: 4px; max-height: 100%; }
+.blocklyDropdownMenu { padding: 0px !important; }
+.blocklyDropDownNumPad { background-color: var(--colour-numPadBackground); }
+.blocklyToolbox { background-color: var(--colour-toolbox); border-right: 1px solid rgb(221, 221, 221); color: var(--colour-toolboxText); overflow: visible auto; position: absolute; font-family: "Helvetica Neue", Helvetica, sans-serif; z-index: 40; -webkit-tap-highlight-color: transparent; padding: 0px; }
+.blocklyToolbox[dir="RTL"] { border-right-width: medium; border-right-style: none; border-right-color: currentcolor; border-left: 1px solid rgb(221, 221, 221); }
+.blocklyTreeRoot { padding: 4px 0px; }
+.blocklyTreeRoot:focus { outline: none; }
+.blocklyToolbox .blocklyToolboxCategory { line-height: 22px; margin: 0px; padding: 0.375rem 0px; white-space: nowrap; cursor: pointer; }
+.blocklyHorizontalTree { float: left; margin: 1px 5px 8px 0px; }
+.blocklyHorizontalTreeRtl { float: right; margin: 1px 0px 8px 5px; }
+.blocklyToolbox[dir="RTL"] .blocklyToolboxCategory { margin-left: 0px; }
+.blocklyToolboxCategory:hover { color: var(--colour-toolboxHover); }
+.blocklyTreeSeparator { display: none; }
+.blocklyTreeSeparatorHorizontal { border-right: 1px solid rgb(229, 229, 229); width: 0px; padding: 5px 0px; margin: 0px 5px; }
+.blocklyTreeIcon { background-image: url("https://blockly-demo.appspot.com/static/media/sprites.png"); height: 16px; vertical-align: middle; width: 16px; }
+.blocklyTreeIconClosedLtr { background-position: -32px -1px; }
+.blocklyTreeIconClosedRtl { background-position: 0px -1px; }
+.blocklyTreeIconOpen { background-position: -16px -1px; }
+.blocklyTreeSelected > .blocklyTreeIconClosedLtr { background-position: -32px -17px; }
+.blocklyTreeSelected > .blocklyTreeIconClosedRtl { background-position: 0px -17px; }
+.blocklyTreeSelected > .blocklyTreeIconOpen { background-position: -16px -17px; }
+.blocklyTreeIconNone, .blocklyTreeSelected > .blocklyTreeIconNone { background-position: -48px -1px; }
+.blocklyToolboxCategoryLabel { cursor: default; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.65rem; padding: 0px; vertical-align: middle; width: 60px; text-align: center; text-wrap: wrap; }
+.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: inherit; }
+.blocklyToolboxDelete .blocklyTreeLabel { cursor: url("https://blockly-demo.appspot.com/static/media/handdelete.cur"), auto; }
+.blocklyToolboxSelected { background-color: var(--colour-toolboxSelected); }
+.blocklyDropDownDiv .goog-slider-horizontal { margin: 8px 8px 20px; height: 22px; width: 150px; position: relative; outline: none; border-radius: 11px; }
+.blocklyDropDownDiv .goog-slider-horizontal .goog-slider-thumb { width: 26px; height: 26px; top: -1px; position: absolute; background-color: white; border-radius: 100%; box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 4px; }
+.scratchEyedropper { background: none; outline: none; border-width: 1px medium medium; border-style: solid none none; border-color: rgb(221, 221, 221) currentcolor currentcolor; border-image: none; width: 100%; text-align: center; padding-top: 5px; cursor: pointer; }
+.scratchColourPicker { width: min-content; }
+.scratchColourPickerLabel { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.65rem; color: var(--colour-toolboxText); margin: 8px; }
+.scratchColourPickerLabelText { font-weight: bold; }
+.scratchColourPickerReadout { margin-left: 10px; }
+.scratchColourSlider { appearance: none; margin: 8px 8px 20px; height: 22px; width: 150px; position: relative; outline: none; border-radius: 11px; }
+.scratchColourSlider::-webkit-slider-thumb { appearance: none; background-color: rgb(255, 255, 255); height: 26px; width: 26px; border-radius: 100%; box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 4px; }
+.scratchMatrixButtonDiv { width: 50%; text-align: center; float: left; }
+.scratchNotePickerKeyLabel { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 0.75rem; fill: var(--colour-textFieldText); pointer-events: none; }
+.blocklyWidgetDiv .blocklyMenu { background: rgb(255, 255, 255); border-color: rgb(204, 204, 204) rgb(102, 102, 102) rgb(102, 102, 102) rgb(204, 204, 204); border-style: solid; border-width: 1px; cursor: default; font: 13px "Helvetica Neue", Helvetica, sans-serif; margin: 0px; outline: none; padding: 4px 0px; position: absolute; overflow: hidden auto; z-index: 20000; box-sizing: content-box; box-shadow: none; }
+.blocklyWidgetDiv .blocklyMenu:focus { box-shadow: none; }
+.blocklyDropDownDiv .blocklyMenu { cursor: default; font: 13px "Helvetica Neue", Helvetica, sans-serif; outline: none; z-index: 20000; }
+.blocklyDropDownDiv .blocklyMenu .blocklyMenuItem.blocklyMenuItemHighlight { background-color: var(--colour-menuHover); }
+.blocklyWidgetDiv .blocklyMenu .blocklyMenuItem.blocklyMenuItemHighlight { background-color: var(--colour-contextualMenuHover); }
+.blocklyWidgetDiv .blocklyMenu .blocklyMenuItemDisabled.blocklyMenuItem:hover { background: none; }
+.blocklyFlyoutCheckbox { fill: white; stroke: rgb(200, 200, 200); }
+.checked .blocklyFlyoutCheckbox { fill: var(--colour-toolboxHover); stroke: rgba(0, 0, 0, 0.2); }
+.blocklyFlyoutCheckboxPath { fill: transparent; stroke: white; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scratchCategoryMenu { width: 60px; background: var(--colour-toolbox); color: var(--colour-toolboxText); font-size: 0.7rem; user-select: none; }
+.scratchCategoryMenuHorizontal { width: 100%; height: 50px; background: var(--colour-toolbox); color: var(--colour-toolboxText); font-size: 0.7em; user-select: none; }
+.scratchCategoryMenuHorizontal .scratchCategoryMenuRow { float: left; margin: 3px; }
+.scratchCategoryMenuRow { }
+.scratchCategoryMenuItem { padding: 0.375rem 0px; cursor: pointer; text-align: center; }
+.scratchCategoryMenuHorizontal .scratchCategoryMenuItem { padding: 6px 5px; }
+.scratchCategoryMenuItem.categorySelected { background: var(--colour-toolboxSelected); }
+.scratchCategoryItemBubble { width: 1.25rem; height: 1.25rem; border: 1px solid; border-radius: 100%; margin: 0px auto 0.125rem; }
+.scratchCategoryItemIcon { width: 1.25rem; height: 1.25rem; margin: 0px auto 0.125rem; background-size: 100% auto; }
+.scratchCategoryMenuItem:hover { }
+.categoryIconBubble { margin: 0px auto 0.125rem; width: 1.25rem; height: 1.25rem; }
+.blocklyComment { --colour-commentBorder: #bcA903; }
+.blocklyCommentTopbar { height: 32px; --commentBorderColour: #e2db96; }
+.blocklyCommentTopbarBackground { height: 32px; }
+.blocklyFoldoutIcon { width: 32px; height: 32px; transform-origin: 16px 16px; }
+.blocklyComment:not(.blocklyCollapsed) .blocklyCommentHighlight, .blocklySelected .blocklyCommentHighlight, .blocklyCollapsed .blocklyCommentTopbarBackground, .blocklyCollapsed.blocklySelected .blocklyCommentTopbarBackground { stroke: var(--colour-commentBorder); stroke-width: 1px; }
+.blocklyCollapsed.blocklyComment .blocklyFoldoutIcon { transform: rotate(-180deg); }
+.scratch-renderer.default-theme .blocklyComment .blocklyTextarea, .scratch-renderer.high-contrast-theme .blocklyComment .blocklyTextarea { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; --commentFillColour: #fef49c; font-size: 12pt; font-weight: 400; padding: 12px; color: rgb(87, 94, 117); }
+.scratch-renderer.default-theme .blocklyCommentText.blocklyText, .scratch-renderer.high-contrast-theme .blocklyCommentText.blocklyText { font-weight: 400; }
+.blocklyToolboxCategory { height: auto; margin-bottom: 0px; padding: 0.375rem 0px; cursor: pointer; }
+.blocklyToolboxCategory:hover { color: rgb(76, 151, 255); }
+.blocklyDropDownDiv .blocklyMenuItem { font-weight: bold; min-height: 32px; padding: 4px 7em 4px 28px; }
+.scratch-renderer.blocklyDropDownDiv .blocklyMenuItem .blocklyMenuItemContent { color: var(--colour-text); }
+.blocklyToolboxSelected .blocklyTreeLabel { color: var(--colour-toolboxText); }
+.blocklyDeleteIcon { display: block; width: 32px; height: 32px; }
+.blocklyResizeHandle { height: 20px; width: 20px; }
+.scratch-renderer.default-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.default-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath, .scratch-renderer.high-contrast-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > rect, .scratch-renderer.high-contrast-theme .blocklyDraggable:not(.blocklyDisabled) .blocklyEditableField:not(.blocklyEditing):hover > .blocklyPath { stroke: revert-layer; stroke-width: 1; }
+.blocklyInsertionMarker > g:not(:last-child) { visibility: hidden; }
+.blocklyBlockDragSurface, .blocklyAnimationLayer { width: 100%; height: 100%; }
+.blocklyBlockDragSurface * { pointer-events: none; }
+.blocklyFieldGridContainer { padding: 7px; overflow: auto; }
+.blocklyFieldGrid { display: grid; gap: 7px; grid-template-columns: repeat(var(--grid-columns), min-content); }
+.blocklyFieldGrid .blocklyFieldGridItem { border: 1px solid rgba(1, 1, 1, 0.5); border-radius: 4px; color: white; min-width: auto; background: none; white-space: nowrap; cursor: pointer; padding: 6px 15px; }
+.blocklyFieldGrid .blocklyFieldGridRow { display: contents; }
+.blocklyFieldGrid .blocklyFieldGridItem.blocklyFieldGridItemSelected { background-color: rgba(1, 1, 1, 0.25); }
+.blocklyFieldGrid .blocklyFieldGridItem:focus { box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 4px; outline: none; }
+.blocklyFieldColour .blocklyFieldGridItemSelected, .blocklyFieldGridItemSelected:hover { outline: rgb(51, 51, 51) solid 1px; position: relative; border-color: rgb(238, 238, 238) !important; }
+.blocklyColourSwatch { width: 20px; height: 20px; }
+.blocklyGridContainer { padding: 0px; }
+.blocklyFieldColour .blocklyFieldGrid { gap: 4px 0px; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyGridItem { border-radius: 0px; padding: 0px; border: 0.5px solid rgb(136, 136, 136); cursor: pointer; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyFieldGridItem { border: 0.5px solid rgb(136, 136, 136); padding: 0px; margin: 0px; border-radius: 0px; }
+.blocklyFieldColour .blocklyFieldGrid .blocklyFieldGridItem:focus { border-color: rgb(238, 238, 238); box-shadow: rgba(0, 0, 0, 0.3) 2px 2px 7px 2px; position: relative; border-radius: 0px; outline: none; }
+.categoryBubble { margin: 0px auto 0.125rem; border-radius: 100%; border: 1px solid; width: 1.25rem; height: 1.25rem; }
+.blocklyToolboxCategory { height: initial; padding: 3px 0px; }
+.blocklyTreeRowContentContainer { display: flex; flex-direction: column; }
+.blocklyToolboxCategoryLabel { margin: auto; }
+.blocklyToolboxCategoryLabel { text-align: center; }</style>
+</head>
+<body>
+<nav class="site-nav"><a href="index.html">Overview</a><a href="function.html">Functions</a><a href="dictionary.html">Dictionary</a><a href="gamepad.html" aria-current="page">Gamepad</a><a href="ai.html">AI</a></nav>
+<main>
+<h1 id="gamepad">Gamepad</h1>
+<p>Let a game controller move your sprites — by its buttons and its two
+sticks.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>Plug in a controller (USB or wireless), add the
+<strong>Gamepad</strong> blocks, and a script reacts to what you press.
+Up to <strong>four players</strong> can share one Scratch window, each
+with their own controller.</p>
+<p>The buttons and sticks are read <em>live</em>: the moment you press
+<strong>A</strong> or push the left stick, the blocks know.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<ul>
+<li>Start a script when a button is pressed: <strong>when A
+pressed</strong> → make the sprite jump.</li>
+<li>Ask any time: <strong>A pressed?</strong> → <em>true</em> or
+<em>false</em>.</li>
+<li>Move by stick: <strong>stick left x</strong> and <strong>stick left
+y</strong> give numbers from about -100 to 100.</li>
+<li>Send a button to the keyboard: map <strong>A</strong> to the space
+key, and every <code>when space key   pressed</code> script reacts —
+great for games that use the keyboard.</li>
+<li>Count controllers and find out which ones are connected.</li>
+</ul>
+<h2 id="the-blocks">The blocks</h2>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="81">
+<g class="docs_gamepad_whenButtonPressed blocklyBlock" data-id="GTr5?1VGcQa#MTaB`6oS" transform="translate(4,4)"><path class="blocklyPath" id="blockly-dl" stroke="#5344a1" fill="#6e5bd6" d=" m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 204.96875 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5  V 60.5 a 4 4 0 0,1 -4,4  h -252.96875  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g id="GTr5?1VGcQa#MTaB`6oS_field_blockly-dm" class="blocklyLabelField" transform="translate(8,31.5)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">when</text></g><g id="GTr5?1VGcQa#MTaB`6oS_field_blockly-dn" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(56.890625,25)"><rect rx="4" ry="4" x="0" y="0" height="31" width="115.15625" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">any player</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(95.15625,9.5)"></image></g><g id="GTr5?1VGcQa#MTaB`6oS_field_blockly-do" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(180.046875,25)"><rect rx="4" ry="4" x="0" y="0" height="31" width="47.5546875" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">A</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(27.5546875,9.5)"></image></g><g id="GTr5?1VGcQa#MTaB`6oS_field_blockly-dp" class="blocklyLabelField" transform="translate(235.6015625,31.5)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">pressed</text></g><path id="GTr5?1VGcQa#MTaB`6oS_connection_blockly-dq" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 64.5)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Starts the script when a button goes down. Choose a player (or
+<em>any player</em>) and a button. This is a hat block — put it on top
+of a stack.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="48">
+<g class="docs_gamepad_buttonPressed blocklyBlock" data-id="aH(;(3.(IY{trzXvtrNO" transform="translate(4,4)"><path class="blocklyPath" id="blockly-dr" stroke="#5344a1" fill="#6e5bd6" d=" m 20,0  h 249.8515625  l 20,20  l -20,20  V 40  h -249.8515625  l -20,-20  l 20,-20 z
+"></path><g id="aH(;(3.(IY{trzXvtrNO_field_blockly-ds" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(20,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="115.15625" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">any player</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(95.15625,9.5)"></image></g><g id="aH(;(3.(IY{trzXvtrNO_field_blockly-dt" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(143.15625,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="47.5546875" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">A</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(27.5546875,9.5)"></image></g><g id="aH(;(3.(IY{trzXvtrNO_field_blockly-du" class="blocklyLabelField" transform="translate(198.7109375,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">pressed?</text></g></g>
+</svg>
+</div>
+</figure>
+<p>Answers <em>true</em> while the button is held.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="48">
+<g class="docs_gamepad_stickX blocklyBlock" data-id="#Hz4n@MA+,J^7$r$rcle" transform="translate(4,4)"><path class="blocklyPath" id="blockly-dw" stroke="#5344a1" fill="#6e5bd6" d=" m 20,0  h 266.7890625 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -266.7890625 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="#Hz4n@MA+,J^7$r$rcle_field_blockly-dx" class="blocklyLabelField" transform="translate(12,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">stick</text></g><g id="#Hz4n@MA+,J^7$r$rcle_field_blockly-dz" class="blocklyLabelField" transform="translate(56.46875,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">Player</text></g><g id="#Hz4n@MA+,J^7$r$rcle_field_blockly-dy" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(112.5078125,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="97.3828125" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">Player 1</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(77.3828125,9.5)"></image></g><g id="#Hz4n@MA+,J^7$r$rcle_field_blockly-e0" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(217.890625,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="60" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">left</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(40,9.5)"></image></g><g id="#Hz4n@MA+,J^7$r$rcle_field_blockly-e1" class="blocklyLabelField" transform="translate(285.890625,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">x</text></g></g>
+</svg>
+</div>
+</figure>
+<p>The left-to-right position of a stick, about -100 to 100.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="48">
+<g class="docs_gamepad_stickY blocklyBlock" data-id="M2dhw.xwp/$of:L{%k2K" transform="translate(4,4)"><path class="blocklyPath" id="blockly-e3" stroke="#5344a1" fill="#6e5bd6" d=" m 20,0  h 266.7890625 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -266.7890625 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="M2dhw.xwp/$of:L{%k2K_field_blockly-e4" class="blocklyLabelField" transform="translate(12,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">stick</text></g><g id="M2dhw.xwp/$of:L{%k2K_field_blockly-e6" class="blocklyLabelField" transform="translate(56.46875,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">Player</text></g><g id="M2dhw.xwp/$of:L{%k2K_field_blockly-e5" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(112.5078125,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="97.3828125" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">Player 1</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(77.3828125,9.5)"></image></g><g id="M2dhw.xwp/$of:L{%k2K_field_blockly-e7" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(217.890625,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="60" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">left</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(40,9.5)"></image></g><g id="M2dhw.xwp/$of:L{%k2K_field_blockly-e8" class="blocklyLabelField" transform="translate(285.890625,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">y</text></g></g>
+</svg>
+</div>
+</figure>
+<p>The up-and-down position of a stick, about -100 to 100.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="48">
+<g class="docs_gamepad_connected blocklyBlock" data-id="^zzavPZ`(/C%Z@(%cBWO" transform="translate(4,4)"><path class="blocklyPath" id="blockly-ea" stroke="#5344a1" fill="#6e5bd6" d=" m 20,0  h 287.6328125  l 20,20  l -20,20  V 40  h -287.6328125  l -20,-20  l 20,-20 z
+"></path><g id="^zzavPZ`(/C%Z@(%cBWO_field_blockly-eb" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(20,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="115.15625" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">any player</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(95.15625,9.5)"></image></g><g id="^zzavPZ`(/C%Z@(%cBWO_field_blockly-ec" class="blocklyLabelField" transform="translate(143.15625,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">gamepad connected?</text></g></g>
+</svg>
+</div>
+</figure>
+<p>Answers <em>true</em> when that player’s controller is connected.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="48">
+<g class="docs_gamepad_gamepadCount blocklyBlock" data-id="L4K^8*G)L-8Q_C5E_H(Q" transform="translate(4,4)"><path class="blocklyPath" id="blockly-ee" stroke="#5344a1" fill="#6e5bd6" d=" m 20,0  h 102.234375 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -102.234375 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="L4K^8*G)L-8Q_C5E_H(Q_field_blockly-ef" class="blocklyLabelField" transform="translate(12,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">gamepad count</text></g></g>
+</svg>
+</div>
+</figure>
+<p>How many controllers are connected right now.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="64">
+<g class="docs_gamepad_mapButtonToKey blocklyBlock" data-id="CuEZ}%1H(`TTUc?*pg.K" transform="translate(4,4)"><path class="blocklyPath" id="blockly-eh" stroke="#5344a1" fill="#6e5bd6" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 319.21875 a 4 4 0 0,1 4,4  v 8  V 40  V 44  V 44 a 4 4 0 0,1 -4,4  h -319.21875  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g id="CuEZ}%1H(`TTUc?*pg.K_field_blockly-ei" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">map</text></g><g id="CuEZ}%1H(`TTUc?*pg.K_field_blockly-ej" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(48.8984375,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="115.15625" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">any player</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(95.15625,9.5)"></image></g><g id="CuEZ}%1H(`TTUc?*pg.K_field_blockly-ek" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(172.0546875,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="47.5546875" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">A</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(27.5546875,9.5)"></image></g><g id="CuEZ}%1H(`TTUc?*pg.K_field_blockly-el" class="blocklyLabelField" transform="translate(227.609375,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">to key</text></g><g id="CuEZ}%1H(`TTUc?*pg.K_field_blockly-em" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(281.8515625,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="81.3671875" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">space</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(61.3671875,9.5)"></image></g><path id="CuEZ}%1H(`TTUc?*pg.K_connection_blockly-en" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="CuEZ}%1H(`TTUc?*pg.K_connection_blockly-eo" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Makes a button act like a keyboard key, so your keyboard scripts work
+with the controller.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="64">
+<g class="docs_gamepad_unmapButton blocklyBlock" data-id="gGet0sBUa74I_@m[o)sf" transform="translate(4,4)"><path class="blocklyPath" id="blockly-ep" stroke="#5344a1" fill="#6e5bd6" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 195.15625 a 4 4 0 0,1 4,4  v 8  V 40  V 44  V 44 a 4 4 0 0,1 -4,4  h -195.15625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g id="gGet0sBUa74I_@m[o)sf_field_blockly-eq" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">unmap</text></g><g id="gGet0sBUa74I_@m[o)sf_field_blockly-er" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(68.4453125,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="115.15625" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">any player</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(95.15625,9.5)"></image></g><g id="gGet0sBUa74I_@m[o)sf_field_blockly-es" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(191.6015625,8.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="47.5546875" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">A</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(27.5546875,9.5)"></image></g><path id="gGet0sBUa74I_@m[o)sf_connection_blockly-et" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="gGet0sBUa74I_@m[o)sf_connection_blockly-eu" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Removes one button-to-key mapping.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="64">
+<g class="docs_gamepad_clearKeyMap blocklyBlock" data-id="}xjWa5*aS5d0nw$%`=U|" transform="translate(4,4)"><path class="blocklyPath" id="blockly-ev" stroke="#5344a1" fill="#6e5bd6" d=" m 0,0  m 0,4 a 4 4 0 0,1 4,-4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 69.8515625 a 4 4 0 0,1 4,4  v 8  V 40  V 44  V 44 a 4 4 0 0,1 -4,4  h -69.8515625  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z
+"></path><g id="}xjWa5*aS5d0nw$%`=U|_field_blockly-ew" class="blocklyLabelField" transform="translate(8,15)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">clear key map</text></g><path id="}xjWa5*aS5d0nw$%`=U|_connection_blockly-ex" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 0)"></path><path id="}xjWa5*aS5d0nw$%`=U|_connection_blockly-ey" class="blocklyHighlightedConnectionPath" style="display: none;" d=" m -8,0  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  h 8 " transform="translate(12, 48)"></path></g>
+</svg>
+</div>
+</figure>
+<p>Removes every button-to-key mapping.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="323" height="48">
+<g class="docs_gamepad_keyForButton blocklyBlock" data-id="6D$dE/8.VZ2%~Yy,{H)E" transform="translate(4,4)"><path class="blocklyPath" id="blockly-ez" stroke="#5344a1" fill="#6e5bd6" d=" m 20,0  h 274.7421875 a 20 20 0 0,1 20,20  v 0 a 20 20 0 0,1 -20,20  V 40  h -274.7421875 a 20 20 0 0,1 -20,-20  v 0 a 20 20 0 0,1 20,-20 z
+"></path><g id="6D$dE/8.VZ2%~Yy,{H)E_field_blockly-f0" class="blocklyLabelField" transform="translate(12,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">key mapped to</text></g><g id="6D$dE/8.VZ2%~Yy,{H)E_field_blockly-f1" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(132.03125,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="115.15625" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">any player</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(95.15625,9.5)"></image></g><g id="6D$dE/8.VZ2%~Yy,{H)E_field_blockly-f2" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(255.1875,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="47.5546875" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">A</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(27.5546875,9.5)"></image></g></g>
+</svg>
+</div>
+</figure>
+<p>Tells you which key a button is mapped to, as text.</p>
+</div>
+<div class="blockcard">
+<figure class="scene">
+<div class="scratch-renderer classic-theme">
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="48">
+<g class="docs_gamepad_keyDown blocklyBlock" data-id="rGjBnhUfl@SJ$e:to%w/" transform="translate(4,4)"><path class="blocklyPath" id="blockly-f4" stroke="#5344a1" fill="#6e5bd6" d=" m 20,0  h 175.6015625  l 20,20  l -20,20  V 40  h -175.6015625  l -20,-20  l 20,-20 z
+"></path><g id="rGjBnhUfl@SJ$e:to%w/_field_blockly-f5" class="blocklyLabelField" transform="translate(20,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">key</text></g><g id="rGjBnhUfl@SJ$e:to%w/_field_blockly-f6" class="blocklyField blocklyDropdownField blocklyNonEditableField" transform="translate(54.6953125,4.5)"><rect rx="4" ry="4" x="0" y="0" height="31" width="81.3671875" class="blocklyFieldRect blocklyDropdownRect" stroke="#5344a1" fill="transparent"></rect><text class="blocklyText blocklyFieldText blocklyDropdownText" dominant-baseline="central" text-anchor="start" x="8" y="15.5">space</text><image style="display: none;"></image><image height="12px" width="12px" xlink:href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMi43MSIgaGVpZ2h0PSI4Ljc5IiB2aWV3Qm94PSIwIDAgMTIuNzEgOC43OSI+PHRpdGxlPmRyb3Bkb3duLWFycm93PC90aXRsZT48ZyBvcGFjaXR5PSIwLjEiPjxwYXRoIGQ9Ik0xMi43MSwyLjQ0QTIuNDEsMi40MSwwLDAsMSwxMiw0LjE2TDguMDgsOC4wOGEyLjQ1LDIuNDUsMCwwLDEtMy40NSwwTDAuNzIsNC4xNkEyLjQyLDIuNDIsMCwwLDEsMCwyLjQ0LDIuNDgsMi40OCwwLDAsMSwuNzEuNzFDMSwwLjQ3LDEuNDMsMCw2LjM2LDBTMTEuNzUsMC40NiwxMiwuNzFBMi40NCwyLjQ0LDAsMCwxLDEyLjcxLDIuNDRaIiBmaWxsPSIjMjMxZjIwIi8+PC9nPjxwYXRoIGQ9Ik02LjM2LDcuNzlhMS40MywxLjQzLDAsMCwxLTEtLjQyTDEuNDIsMy40NWExLjQ0LDEuNDQsMCwwLDEsMC0yYzAuNTYtLjU2LDkuMzEtMC41Niw5Ljg3LDBhMS40NCwxLjQ0LDAsMCwxLDAsMkw3LjM3LDcuMzdBMS40MywxLjQzLDAsMCwxLDYuMzYsNy43OVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" transform="translate(61.3671875,9.5)"></image></g><g id="rGjBnhUfl@SJ$e:to%w/_field_blockly-f7" class="blocklyLabelField" transform="translate(144.0625,11)"><text class="blocklyText blocklyFieldText" dominant-baseline="central" x="0" y="9">down?</text></g></g>
+</svg>
+</div>
+</figure>
+<p>Answers <em>true</em> when the mapped key is down.</p>
+</div>
+<h2 id="how-to-use-it">How to use it</h2>
+<h3 id="move-a-sprite-with-the-left-stick">Move a sprite with the left
+stick</h3>
+<ol type="1">
+<li>Make a script that runs forever.</li>
+<li>Inside it, use <strong>change x by (stick left x / 10)</strong> — or
+multiply the value by a small number of your choice.</li>
+<li>Do the same for y with <strong>stick left y</strong>.</li>
+<li>Plug in the controller and click the flag. The sprite follows the
+stick.</li>
+</ol>
+<h3 id="jump-with-the-a-button">Jump with the A button</h3>
+<ol type="1">
+<li>Put <strong>when A pressed</strong> at the top of a new script.</li>
+<li>Add <strong>change y by 5</strong>, a short wait, and <strong>change
+y by -5</strong> for a hop.</li>
+<li>Press A. The sprite hops every time.</li>
+</ol>
+<blockquote>
+<p><strong>If the controller does not answer:</strong> connect it first,
+then open Scratch; press a button once. On some classroom computers the
+teacher may have set up the controller differently — ask.</p>
+</blockquote>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>The stick blocks offer one player only. If you need to know “who is
+most active”, compare the two players’ numbers yourself.</li>
+<li>Four controllers can play at once. Player menus show <em>any
+player</em> or <em>Player 1–4</em>.</li>
+<li>Mapping makes <strong>keyboard</strong> blocks react; button blocks
+keep working as usual.</li>
+</ul>
+
+<footer>Extra block packs guide. The blocks are drawn with Scratch's own block renderer, the same one the editor uses.</footer>
+</main>
+</body>
+</html>

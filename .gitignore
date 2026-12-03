@@ -1,0 +1,12 @@
+node_modules/
+*.zip
+__pycache__/
+*.pyc
+.DS_Store
+.tmp-*
+
+# internal build/deploy records stay out of the public repo
+docs/internal/
+
+# task workspaces never ship
+/taskwork/
